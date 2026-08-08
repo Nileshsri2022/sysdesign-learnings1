@@ -16,12 +16,14 @@ Each transcript `foo.srt` gets exactly one companion `notes/foo.md`.
 | Notes | Source transcript |
 |---|---|
 | [Scalability](notes/scalability.md) | `scalability.srt` |
+| [Scalability for Dummies](notes/scalability-for-dummies.md) | `scalability-for-dummies.srt` |
 
-## Daily automation
+## Automation
 
-A scheduled Devin Automation runs once a day, looks for any `*.srt` in the repo that has no
-matching `notes/<name>.md`, writes notes for each new transcript, and opens a pull request. Add a
-new `.srt` file to the repo and the notes show up on the next run.
+A Devin Automation watches pushes to `main`. When a push touches a `*.srt` file, it writes notes for
+every transcript that has no matching `notes/<name>.md` onto the `devin/notes` branch and opens a
+pull request into `main` for review. Add a new `.srt` file to `main` and the notes PR shows up on its
+own.
 
 Notes follow the structure of [notes/scalability.md](notes/scalability.md): a source/summary header,
 a timestamped table of contents, one section per topic with tables and ASCII diagrams, key
