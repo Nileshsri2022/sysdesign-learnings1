@@ -1,0 +1,2768 @@
+
+
+00:00:09.440 welcome back to computer science s75
+00:00:11.599 this is lecture nine our very last it
+00:00:13.880 has been a pleasure having everyone in
+00:00:15.320 the course this semester um so tonight
+00:00:17.320 we talk about scalability so we try to
+00:00:19.080 revisit some of the topics that we
+00:00:20.800 looked at earlier in the semester and
+00:00:22.640 think about how we can deploy
+00:00:24.720 applications not just on say a virtual
+00:00:26.640 machine on your laptop or desktop as
+00:00:28.359 we've been doing with the appliance but
+00:00:30.119 you can scale to servers on the internet
+00:00:32.238 and indeed multiple servers on the
+00:00:33.879 internet so that you can handle hundreds
+00:00:35.440 or thousands or tens of thousands or
+00:00:37.760 even more than that in theory so some of
+00:00:40.520 the issues that we'll inevitably
+00:00:42.039 encounter is how to go about doing this
+00:00:44.000 so when it comes time to put something
+00:00:46.000 on the Internet recall from lecture zero
+00:00:47.920 that we talked about web host so this is
+00:00:49.800 by no means a list of recommendations
+00:00:51.960 per se it's just some representative
+00:00:53.480 ones that we happen to recommend um if
+00:00:55.879 only because the teaching fellows and I
+00:00:57.800 have had prior experiences with these
+00:00:59.519 particular vendors um but you can Google
+00:01:01.480 around and you can see that there's many
+00:01:02.719 many many different options these days
+00:01:04.760 however among the takeaways hopefully
+00:01:06.640 from the summer thus far has been what
+00:01:09.080 kinds of featur should you be looking
+00:01:10.840 for or expecting minimally in any web
+00:01:13.360 hosting company that you might
+00:01:16.920 choose and in fact not all of these even
+00:01:19.680 have those features
+00:01:21.439 necessarily
+00:01:25.600 accessibility example I have
+00:01:28.079 Aver Daddy my access isos Ser to have s
+00:01:34.680 to the post interesting okay good so if
+00:01:37.119 you're if you're country or your work or
+00:01:39.759 really any network that you happen to be
+00:01:41.280 on or people that you know happen to be
+00:01:42.840 on block access to certain IP ranges
+00:01:45.719 among them for instance God daddies in
+00:01:47.479 this case YouTube is a popular thing to
+00:01:49.240 block Facebook is a popular thing to
+00:01:50.719 block um that can be a sticking point so
+00:01:53.159 doing a bit of do diligence or testing
+00:01:55.159 first can be a good thing what else
+00:01:58.079 should you look for in a hosting company
+00:02:01.159 company Isaac SFTP good SFTP in contrast
+00:02:06.560 with what FTP FTP and why because ft
+00:02:10.679 SFTP is secure okay good so the S
+00:02:13.160 literally stands for secure and what
+00:02:14.519 that means is that all of your traffic
+00:02:16.360 is encrypted and this maybe isn't a big
+00:02:18.239 deal for the files that you're
+00:02:19.519 transferring because after all if you're
+00:02:21.040 uploading like gifs and jpegs and video
+00:02:23.680 files that are meant to be downloaded by
+00:02:25.239 people on the web well then who really
+00:02:26.840 cares if you encrypt those between your
+00:02:28.599 machine and the server but it is
+00:02:30.360 important to have what data
+00:02:32.800 encrypted Jack usernames passwords
+00:02:35.400 anything of exactly usernames and
+00:02:37.840 passwords right I mean that's one of the
+00:02:39.519 biggest failings of something like FTP
+00:02:41.640 which granted is a fairly dated or older
+00:02:43.599 protocol is that it sends also your
+00:02:45.519 username and password in the clear which
+00:02:47.040 means anyone sniffing wirelessly around
+00:02:49.040 you anyone sniffing the wi Network
+00:02:51.400 between point A and B can see in the
+00:02:53.200 clear what your username and password
+00:02:54.760 are yeah we looked at some hosting
+00:02:57.720 companies that offer unlimited
+00:02:59.319 everything for a really low price that
+00:03:01.560 could be due to um um virtual hosting
+00:03:06.519 and if you want to implement A system
+00:03:08.080 that can grow by itself you maybe don't
+00:03:10.319 want to share the same computers the
+00:03:12.599 same the same server with many others
+00:03:15.280 good so dream host in particular I think
+00:03:17.040 we pulled up their feature list and it
+00:03:19.360 was ridiculous how many features they
+00:03:21.120 give you unlimited bandwidth unlimited
+00:03:23.720 storage space unlimited Ram or something
+00:03:25.840 like that and that just can't possibly
+00:03:27.799 be uh real if you're only paying like
+00:03:31.280 $9.95 a month so there's some catch and
+00:03:33.439 in general the catch is that they're
+00:03:35.040 making that offer to you and to 100 to
+00:03:37.920 hundreds of other customers all of whom
+00:03:40.280 might be on that same machine so you're
+00:03:42.120 contending now for resources and the
+00:03:43.840 reality is they're probably banking in
+00:03:45.239 the fact that 90 something per of their
+00:03:46.720 customers don't need that many resources
+00:03:49.000 but for the one person or two persons
+00:03:50.720 that do probably going the way of a
+00:03:52.640 shared host is not necessarily in your
+00:03:54.480 best interest certainly not something to
+00:03:55.760 try to build a bigger business on and so
+00:03:58.120 there's alternatives to things like web
+00:03:59.920 hosting companies there's vpss a virtual
+00:04:02.599 private server that you can essentially
+00:04:05.159 rent for yourself and what's the
+00:04:07.200 fundamental distinction between a VPS
+00:04:09.519 and a shared web
+00:04:11.200 post Axel well VPS is like our Linux
+00:04:16.320 it's a it's it's virtual own machine
+00:04:18.639 running on a box but it's it's
+00:04:20.680 completely its own system okay good well
+00:04:22.520 and so be to be clear the operating
+00:04:24.080 system is largely irrelevant since dream
+00:04:26.120 host and shared web host could also be
+00:04:27.759 running Fedora or any operating system
+00:04:29.919 but what's key is that you get your own
+00:04:31.360 copy of Fedora or Ubuntu or whatever
+00:04:34.440 operating system they happen to be
+00:04:35.639 running because in the world of VPS is
+00:04:37.520 what they do is they take generally a
+00:04:38.960 super fast server with lots of ram lots
+00:04:40.840 of CPU lots of dis space and they chop
+00:04:43.479 it up into the illusion of multiple
+00:04:45.240 servers using something called a
+00:04:46.720 hypervisor something like a product from
+00:04:48.960 VMware or Citrix or other companies and
+00:04:52.280 even open source providers have
+00:04:53.800 platforms that allow you to do this run
+00:04:56.120 multiple uh virtual machines on a
+00:04:58.600 physical machine and so in this world
+00:05:00.479 you're still sharing resources but
+00:05:02.680 different typ uh in a different way
+00:05:04.560 you're instead getting some slice of
+00:05:07.600 Hardware to yourself and no one else has
+00:05:10.160 user accounts on that particular virtual
+00:05:12.600 machine now with that said the system
+00:05:14.560 administrators the owners of the VPS
+00:05:17.639 company they themselves depending on
+00:05:19.240 what hypervisor they're using they might
+00:05:21.080 actually have access to your virtual
+00:05:22.919 machine and to your files and frankly if
+00:05:24.919 you have physical access to the machine
+00:05:26.440 you undoubtedly have access to your
+00:05:28.600 files because they can always reboot the
+00:05:30.160 virtual machine for instance in what's
+00:05:32.000 called single user mode or diagnostic
+00:05:34.000 mode and at that point it's not they're
+00:05:35.759 not even prompted for a root password so
+00:05:37.720 realize that even when you're using a
+00:05:39.600 VPS your data might be more secure more
+00:05:42.800 private from other customers but
+00:05:44.680 definitely not the web hosting company
+00:05:46.720 itself if you want even more privacy
+00:05:48.440 than that you're probably going to have
+00:05:49.800 to operate your own servers that only
+00:05:51.639 you or your colleagues have physical
+00:05:53.880 access to so here's just a list of some
+00:05:55.639 of the popular VPS companies there is
+00:05:57.600 one catch in order to get these
+00:05:59.080 additional features or these uh
+00:06:01.520 properties in a VPS you generally pay
+00:06:04.080 more so instead of $10 a month $20 a
+00:06:06.440 month you're probably starting it $50 a
+00:06:08.599 month or something like that maybe even
+00:06:10.800 in the hundreds depending on how many
+00:06:12.599 how much you want in the way of um uh
+00:06:15.919 resources and toward the end of today
+00:06:17.960 we'll talk about one particular vendor
+00:06:20.560 of vpss um namely Amazon uh web services
+00:06:24.840 Amazon ec2 their elastic compute Cloud
+00:06:27.440 that essentially lets you self-service
+00:06:29.520 and spawn as many virtual machines as
+00:06:31.520 you want so long as you're willing to
+00:06:33.080 pay some number of cents per minute to
+00:06:35.199 have that virtual machine up and running
+00:06:37.160 and it's actually a wonderful way to uh
+00:06:39.560 plan for uh unexpected growth because
+00:06:43.440 you can even automate the process of
+00:06:44.840 spawning more web servers more database
+00:06:46.759 servers if you happen to suddenly get
+00:06:48.639 popular even overnight or because you've
+00:06:50.400 been slash dotted or posted on Reddit or
+00:06:52.360 the like and then you can have those
+00:06:54.199 machines automatically power off when
+00:06:56.400 interest in your product or website has
+00:06:58.720 started to subside all right so how
+00:07:01.879 suppose you are the fortunate sufferer
+00:07:04.120 of a good problem which is that your
+00:07:05.560 website all of a sudden is super super
+00:07:07.800 popular and this website has maybe some
+00:07:09.960 static web content HTML files gifs and
+00:07:12.360 the like Dynamic content like PHP code
+00:07:15.520 uh maybe even some database stuff maybe
+00:07:18.840 some uh database stuff like MySQL well
+00:07:22.039 how do you go about scaling your site so
+00:07:24.479 that it can handle more users well the
+00:07:28.319 most straightforward approach which is
+00:07:29.560 generally what's called vertical scaling
+00:07:31.400 vertical in the sense that well if
+00:07:33.240 you're running low on Ram or you're kind
+00:07:35.960 of exhausting your available CPU Cycles
+00:07:38.280 or you're running low on disk space
+00:07:40.360 what's the easiest most obvious solution
+00:07:42.639 to that
+00:07:43.800 problem AEL get a better processor and
+00:07:46.520 more RAM good get more RAM more
+00:07:48.120 processor more disk space and just throw
+00:07:50.280 resources or equivalently money at the
+00:07:52.759 problem unfortunately there is a catch
+00:07:54.599 here there's sort of a a seiling on what
+00:07:57.199 you can do why why is vertical scaling
+00:08:00.599 not necessarily a full solution well you
+00:08:04.919 can only upgrade one machine so much
+00:08:06.759 after a while you can't upgrade yeah
+00:08:08.520 exactly there's some real world
+00:08:09.599 constraints here where you can only buy
+00:08:11.000 a machine that's you know maybe 3
+00:08:13.720 gigahertz these days and maybe only has
+00:08:16.280 a few a handful of maybe a couple dozen
+00:08:18.800 CPUs or cores but at some point you're
+00:08:22.400 either going to exhaust your own
+00:08:23.759 financial resources or just the
+00:08:25.400 state-of-the-art in technology because
+00:08:27.479 just the world hasn't made a machine
+00:08:29.360 that has as many resources as you need
+00:08:31.159 so you need to get a little smarter but
+00:08:33.080 at least within here you have some
+00:08:34.880 discretion so in terms of CPUs these
+00:08:37.679 days most servers have at least two CPUs
+00:08:41.159 sometimes three or four or more and in
+00:08:43.719 turn each of those CPUs typically has
+00:08:45.360 multiple cores in fact most of the
+00:08:46.920 laptops you guys have here these days
+00:08:48.800 are generally at least dual core
+00:08:51.000 sometimes even quad core which means
+00:08:53.000 that you effectively have the equivalent
+00:08:54.720 of four CPUs or four brains inside of
+00:08:57.360 your computer even though they're all
+00:08:58.720 inside of the same chip essentially what
+00:09:01.440 does that mean concretely it means if
+00:09:03.160 you have a quad core machine you can
+00:09:05.279 your computer can literally do four
+00:09:07.040 things at once whereas in yesterday year
+00:09:09.240 when you had single core single CPU
+00:09:11.240 machines they could only do one thing at
+00:09:13.440 a time and even though we humans seem to
+00:09:16.600 think that you're simultaneously
+00:09:18.399 printing something you're pulling up a
+00:09:19.839 Google map you're getting email and all
+00:09:21.519 this stuff seems to be happening
+00:09:22.640 simultaneously the reality is the
+00:09:24.519 operating system is scheduling each of
+00:09:26.800 those programs to get just a Split
+00:09:28.760 Second of CPU time before giving another
+00:09:31.519 program then another program a split
+00:09:33.200 second of CPU time and we humans are
+00:09:35.360 just so slow relative to today's uh
+00:09:37.760 processors that we don't even notice
+00:09:39.519 that things are actually happening
+00:09:40.720 serially as opposed to uh in parallel
+00:09:43.760 but when you actually have quad core
+00:09:45.440 especially in a server that means
+00:09:47.320 whereas in yesterday year with a single
+00:09:49.040 core machine you could handle one web
+00:09:51.320 request at a time now for instance you
+00:09:53.480 could handle at least four at a time
+00:09:55.680 truly in parallel and even then a server
+00:09:58.200 will typically spawn what are called
+00:09:59.720 multiple processes or multiple threads
+00:10:01.880 so in reality you can at least give the
+00:10:04.440 impression that you're handling many
+00:10:06.040 more than even four requests per second
+00:10:08.600 so in short machines these days have
+00:10:10.440 gotten more and more and more CPUs as
+00:10:13.640 well as more cores and yet the funny
+00:10:15.760 thing here is that we humans also aren't
+00:10:17.640 very good at figuring out what to do
+00:10:19.120 with all of this available Hardware
+00:10:21.079 right most of you even if you have a
+00:10:22.200 dual core machine you don't really need
+00:10:24.120 a dual core machine to check your mail
+00:10:26.200 or to like write an essay for school
+00:10:28.079 right you were able to do that 5 10
+00:10:29.600 years ago with far fewer computational
+00:10:31.920 resources now In fairness there's bloat
+00:10:34.279 and software and Mac OS and windows and
+00:10:36.519 office are just getting bigger and
+00:10:37.680 bigger so we're using those resources
+00:10:39.839 but one of the really nice results of
+00:10:43.000 this trend toward more and more
+00:10:44.600 computational resources is that the
+00:10:46.480 world has been able all the more easily
+00:10:48.639 to start chopping up bigger servers into
+00:10:51.160 smaller vpss and indeed that's how
+00:10:53.160 Amazon and other Cloud providers so to
+00:10:55.600 speak uh are able to provide people with
+00:10:57.839 the self-service capability ility as
+00:10:59.760 we'll discuss a bit later so within
+00:11:01.800 these things there are few things you
+00:11:03.480 have discretion over uh if you've ever
+00:11:05.600 built a computer you might be familiar
+00:11:07.519 with uh parallel ATA or IDE or SATA or
+00:11:12.240 SAS anyone Axel what are these refer to
+00:11:15.760 yeah SATA has to do with hard drives
+00:11:17.839 okay good so SATA has to do with hard
+00:11:19.279 drives in fact all three of those have
+00:11:20.600 to do with hard drives years ago
+00:11:22.560 parallel ATA or IDE hard drives were
+00:11:25.480 very much in Vogue they you might still
+00:11:27.240 have them in older computers these days
+00:11:29.000 desktop computers uh pretty much but you
+00:11:31.240 wouldn't buy a new uh parallel ATA Drive
+00:11:34.360 these days instead you'd most likely get
+00:11:35.920 a SATA drive whether 3.5 in for a
+00:11:38.440 desktop or 2 and 1 12 in for a laptop
+00:11:41.920 and if you have servers or you have lots
+00:11:44.519 of money and a fancy desktop computer
+00:11:46.959 you can go with the SAS Drive um SAS is
+00:11:49.639 serial attached scuzzy and this really
+00:11:52.160 just boils down to faster for instance
+00:11:54.200 whereas parallel ATA and SATA drives
+00:11:56.600 typically ran at 7200 RPMs per minute uh
+00:12:01.079 revolutions per minute um SAS drives
+00:12:03.680 anyone know what they typically spin
+00:12:06.760 at and for those unfamiliar inside of a
+00:12:09.279 mechanical hard drive there is a one or
+00:12:11.480 more metal platters that literally spins
+00:12:13.959 much like an old school record player
+00:12:16.360 where the bits are now stored what what
+00:12:19.000 speed does a SAS Drive spin it's more
+00:12:21.279 than 7200 RPM Excell is it 15,000 uh
+00:12:25.000 yeah so 15,000 is where um they would
+00:12:27.320 typically perform sometimes 10,000 but
+00:12:29.120 15,000 so just twice as fast so that
+00:12:31.480 alone gives you a bit of a speed bump of
+00:12:33.160 course it comes at a price literally
+00:12:35.240 more money but that's one way of
+00:12:37.160 speeding things up so in oftentimes what
+00:12:39.600 people will do is for a given website
+00:12:42.440 that they're creating if it has a
+00:12:43.800 database databases tend to write to disk
+00:12:46.480 quite a bit right every Facebook update
+00:12:48.480 requires writing to disk and then
+00:12:50.320 reading back out some number of times so
+00:12:52.639 really where you might be touching disc
+00:12:54.600 a whole lot people can throw things like
+00:12:56.800 SAS drives um in their database so that
+00:12:59.240 their data can be read or written even
+00:13:01.440 more quickly and what's even faster than
+00:13:04.120 um mechanical drives these days Axel
+00:13:07.720 solid state drives yeah solid state
+00:13:09.480 drives ssds which have no moving parts
+00:13:11.480 and as a result electrically perform
+00:13:13.440 much better than mechanical drives but
+00:13:15.839 those two cost more money and they tend
+00:13:17.680 to be smaller in size so whereas you can
+00:13:19.800 buy like a 4 terabyte uh SATA drive
+00:13:23.120 these days 3 and 1/2 in for your desktop
+00:13:25.880 you can buy maximally a 768 G
+00:13:29.760 SSD these days for a lot more money
+00:13:32.880 typically all right
+00:13:35.880 so let's skip uh let's skip raid for now
+00:13:41.120 so horizontal scaling so this is in
+00:13:43.040 contrast with what we just discussed
+00:13:44.360 throwing money and throwing more of
+00:13:46.440 everything at a problem horizontal
+00:13:48.399 scaling is sort of accepting the fact
+00:13:50.600 that there's going to be the ceiling
+00:13:51.759 eventually so why don't we instead
+00:13:53.399 architect our system in such a way that
+00:13:55.639 we're not going to hit that rather we
+00:13:57.759 can kind of stay below loow it by even
+00:14:00.040 using not state-of-the-art hardware and
+00:14:01.959 the F most expensive stuff we can buy
+00:14:03.800 but cheaper Hardware servers that might
+00:14:05.360 be a few years old or at least are not
+00:14:08.440 uh the topof the line so that they'll be
+00:14:10.519 less expensive so rather than get few or
+00:14:13.240 one really good machine why don't we get
+00:14:15.399 a bunch of slower or at least cheaper
+00:14:18.720 machines instead plural number of
+00:14:20.880 machines so this is just a picture of a
+00:14:22.759 data center which is just meant to
+00:14:23.959 conure up the idea of scaling
+00:14:25.279 horizontally and actually using multiple
+00:14:27.480 servers to build out your topology but
+00:14:30.440 what does this actually mean well if you
+00:14:34.199 have a whole bunch of servers now
+00:14:36.839 instead of just one how what's the
+00:14:39.600 relationship now with lecture zero where
+00:14:41.560 we talked about HTTP and DNS right the
+00:14:45.680 world was very simple a few weeks ago
+00:14:47.880 when you had a server and it had an IP
+00:14:49.680 address and that IP address might have a
+00:14:51.279 domain name or host name associated with
+00:14:53.199 it and we told that story of what
+00:14:54.759 happens when you type in something.com
+00:14:56.279 enter on your laptop and you get back
+00:14:58.720 the pages on that single server but now
+00:15:00.800 we have a problem if we have a whole
+00:15:02.600 Isles worth of web servers Axel well
+00:15:05.360 you're going to have to have a
+00:15:09.720 way
+00:15:13.440 okayest okay good so now if we get an
+00:15:15.839 inbound HTTP request we somehow want to
+00:15:18.480 distribute that request over all of the
+00:15:21.199 various web servers that we might have
+00:15:23.000 whether it's two web servers or 200 the
+00:15:25.759 problem really is still the same if it's
+00:15:27.560 more than one we have to somehow figure
+00:15:29.880 that out so let me put up a fairly
+00:15:32.000 generic picture here let me flip fast
+00:15:34.519 those to this guy here so if we have a
+00:15:37.920 whole bunch of servers on the bottom
+00:15:39.440 here server one two dot dot dot and on
+00:15:41.759 the top we have some number of clients
+00:15:43.319 just random people on the internet we
+00:15:45.120 need to interpose now some kind of black
+00:15:47.399 box that's generally called a load
+00:15:49.079 balancer depicted here as a rectangle so
+00:15:52.000 that the traffic coming from people on
+00:15:54.040 the Internet is somehow distributed or
+00:15:56.800 balanced across our various backend
+00:15:59.920 servers so to speak so it might still be
+00:16:02.279 the case that server one and two and so
+00:16:04.360 forth have unique IP addresses but now
+00:16:08.399 when a user types in something.com and
+00:16:10.600 hit hits
+00:16:12.000 enter what IP address should we
+00:16:15.319 return how do we go about achieving the
+00:16:18.079 equivalent of this man in the middle who
+00:16:20.800 can somehow balance load across all in
+00:16:23.240 servers well let
+00:16:26.600 the return the IP addresses the load
+00:16:29.600 balancer send the request to the load
+00:16:31.480 balancer and then let the load balancer
+00:16:34.160 handle which computer send it to okay
+00:16:36.800 good so instead of in DNS returning the
+00:16:39.000 IP address of server one or server 2 or
+00:16:41.519 server dot dot dot you could instead
+00:16:43.480 return the equivalent of the IP address
+00:16:44.920 of this black box the load balancer and
+00:16:47.360 then let the load balancer figure out
+00:16:49.639 how to actually route data to those
+00:16:52.000 backend servers so that's actually
+00:16:53.319 pretty clean so now if the load balancer
+00:16:55.199 has a public IP address the backend
+00:16:57.360 server is now technically you don't even
+00:16:59.040 need public IP addresses they can
+00:17:00.880 instead have private addresses and what
+00:17:03.279 was the key distinction between public
+00:17:04.959 and private IPS back in lecture
+00:17:09.720 zero any anyone over here yeah Le the
+00:17:13.839 rest of the world see private exactly so
+00:17:17.199 the rest of the World by definition of
+00:17:18.559 private can't see private IP addresses
+00:17:21.559 then so that seems to have some nice uh
+00:17:24.000 privacy properties and that if no one
+00:17:25.839 else can see them they can't address
+00:17:27.880 them so those servers just by nature of
+00:17:29.679 this privacy can't be contacted at least
+00:17:32.320 directly by random adversaries bad guys
+00:17:34.880 on the internet so that's a plus
+00:17:36.520 moreover the world has been running out
+00:17:38.160 of uh version 4 IP addresses the 32-bit
+00:17:41.480 IP address has come into scarcity for
+00:17:43.799 some time now so it's just hard or
+00:17:46.520 sometimes expensive to get enough IP
+00:17:48.240 addresses to handle the various servers
+00:17:50.520 that you might buy so this alleviates
+00:17:51.880 that pressure now we need one IP and not
+00:17:54.240 multiple for our servers because we can
+00:17:56.039 give these backend servers like a a
+00:17:58.039 number like 192.168 which most of you
+00:18:00.679 have in your home routers probably or
+00:18:02.400 10. something or 17216 something all of
+00:18:05.919 those to Mark the start of a private IP
+00:18:08.159 address so that works all right so the
+00:18:10.200 load balancer has its own IP address now
+00:18:12.919 it gets a request from some client on
+00:18:14.480 the internet how using jargon from
+00:18:17.840 lecture zero onward can the load
+00:18:19.919 balancer decide or get that data to one
+00:18:23.960 of the backend servers how could we go
+00:18:26.400 about implementing that actually
+00:18:28.960 well you would probably first want to
+00:18:30.600 figure out which server to send it to so
+00:18:32.840 you want to check um if somebody has
+00:18:35.960 available CPU cycles that they're not
+00:18:38.159 using okay so and once you see that
+00:18:40.559 there's one server with enough CPU
+00:18:42.280 Cycles to handle that request s a local
+00:18:44.520 request the same request but locally
+00:18:46.799 inside your server Network okay to that
+00:18:49.840 machine um get back whatever it is that
+00:18:52.640 the client requested and then the load
+00:18:54.320 balance s excellent so this request
+00:18:57.000 arrives then at the load balance
+00:18:58.320 balancer the load balancer decides to
+00:19:00.559 whom he wants to send this packet server
+00:19:02.320 one or two or dot dot dot and you can
+00:19:04.520 make that decision based on any number
+00:19:06.120 of factor so Axel propose doing it based
+00:19:08.000 on load like who is the busiest versus
+00:19:10.720 the least busy odds are I should send my
+00:19:13.240 request to the least busy server in the
+00:19:15.320 interest of uh optimizing performance
+00:19:18.039 all around so let's assume that there's
+00:19:20.559 some way as Demar demarcated by those
+00:19:22.520 black arrows of like talking to those
+00:19:24.120 backend servers and saying hey how busy
+00:19:25.760 are you let me know so now the load
+00:19:27.760 balancer figures out it wants to send
+00:19:29.320 this particular request to server one so
+00:19:31.600 it sends that request to server one
+00:19:33.600 using similar mechanisms tcpip much like
+00:19:36.480 the packet how it traveled to the load
+00:19:38.080 balancer in the first place the server
+00:19:39.919 then gets the packet does its thing and
+00:19:42.240 says oh they want some HTML file here it
+00:19:44.480 is the response goes to the load
+00:19:46.280 balancer the load balancer then responds
+00:19:48.039 to the client and voila so that works
+00:19:51.600 what are some alternatives to load
+00:19:53.600 balancing based on the
+00:19:56.240 actual load on these server so load in
+00:20:00.039 general refers to how busy a server is
+00:20:02.520 so what's an even simpler approach than
+00:20:04.240 that because that frankly that sounds a
+00:20:05.559 little complex we've not talked at all
+00:20:07.080 about how one device can query another
+00:20:09.080 for uh characteristics like how busy are
+00:20:11.440 you even though it's possible
+00:20:13.320 Axel first let me point out inite that
+00:20:16.080 you need to have every file um every
+00:20:18.919 file the website has on every server so
+00:20:21.400 if you would instead uh say have one
+00:20:23.480 server containing all the HTML and one
+00:20:26.520 running and containing all the P you
+00:20:29.080 would then see well oh okay bad example
+00:20:32.080 one example one server with all the
+00:20:34.000 images and one with all the HTML client
+00:20:36.799 requests an image it sends it to the
+00:20:38.520 image server okay and if it's an HTML
+00:20:41.240 request to the HTML server okay good so
+00:20:43.320 the implication of the previous story
+00:20:44.919 that Axel told is that under this model
+00:20:46.559 server one two and so forth all need to
+00:20:48.960 be identical have the same content which
+00:20:51.919 is nice and that then it doesn't matter
+00:20:53.400 to whom you send the request the
+00:20:54.679 downside is now you're using n times
+00:20:57.280 this much dis space as you might
+00:20:59.039 otherwise need to but that's perhaps the
+00:21:01.200 price you pay for having this redundancy
+00:21:03.360 or to having this uh horizontal
+00:21:05.280 scalability or instead you could have
+00:21:07.360 dedicated servers these are for HTML
+00:21:09.320 these are for gifs these are for movie
+00:21:11.200 files and the like and you could do that
+00:21:13.120 just by having different URLs different
+00:21:15.320 host names this is for instance images.
+00:21:18.559 something.com this is videos.
+00:21:20.520 something.com and then the load balancer
+00:21:22.240 could take into account the host HTTP
+00:21:25.080 header to decide which direction it
+00:21:27.159 should go in so could work for us all
+00:21:29.600 right so what's an even simpler fistic
+00:21:32.000 than asking a backend server how busy
+00:21:34.279 are you right now like if you have no
+00:21:36.039 idea how to do that how instead could we
+00:21:38.760 balance load across an arbitrary number
+00:21:40.600 of
+00:21:42.320 servers think again back to lecture zero
+00:21:45.760 we can do all of this with only lecture
+00:21:48.440 zero under our
+00:21:53.000 belt so let's quickly tell the story I
+00:21:55.320 type in something.com into a browser I
+00:21:57.559 hit enter what
+00:22:01.360 happens Jack we create a packet to send
+00:22:04.799 okay packet to send to whom do we send
+00:22:06.240 it we send it to uh some place that will
+00:22:09.919 determine the IP address where we're
+00:22:11.520 sending it okay good something that will
+00:22:12.960 determine the IP address of where we're
+00:22:14.120 sending it to what's that thing called
+00:22:16.039 uh Isaac what's that called router uh
+00:22:19.440 not router routers get involved
+00:22:22.279 but DNS the DNS server domain name
+00:22:25.120 system server so that server in the
+00:22:26.799 world a whole bunch of of them that
+00:22:29.240 whose purpose in life is to translate
+00:22:30.760 host names to IPS and vice versa so I'm
+00:22:34.240 going to pause the story there that
+00:22:36.320 seems to be an opportunity now for us to
+00:22:39.720 return something yeah could you do some
+00:22:43.120 DNS tricks and return different IP
+00:22:46.240 addresses based on what the user
+00:22:48.320 requested good so this black box this
+00:22:50.240 load balance or maybe it's just a fancy
+00:22:52.440 DNS setup whereby instead of returning
+00:22:54.960 the IP address of the load balancer
+00:22:56.720 itself maybe in instead the DNS server
+00:22:59.520 just Returns the IP address of server
+00:23:01.400 one the first time someone asks for
+00:23:03.400 something.com and the next time someone
+00:23:05.360 requests something.com it Returns the IP
+00:23:07.240 address of server two followed by server
+00:23:09.279 three followed by dot dot dot and then
+00:23:11.159 wrapping around eventually to server one
+00:23:13.600 again so this is actually generally
+00:23:14.919 called round robin and you can do this
+00:23:17.080 fairly easily this is just a snippet of
+00:23:19.279 a popular DNS server called bind berley
+00:23:22.200 internet name uh name demon I believe is
+00:23:26.480 the D and this just suggests that if you
+00:23:28.760 want to have multiple IP addresses for a
+00:23:30.720 host name called dubdub duub you mention
+00:23:33.480 a which is denotes a record in just
+00:23:35.960 refers to an inp pointer here but a is
+00:23:38.360 the same as in lecture zero and then you
+00:23:40.360 just enumerate the IP address one after
+00:23:42.880 the other and by default this particular
+00:23:45.559 uh DNS server very popular one
+00:23:48.279 bind will return a different IP address
+00:23:52.240 for each request so that's nice it's
+00:23:54.600 simple again uses only some knowledge
+00:23:56.480 from lecture zero even though granted
+00:23:58.200 you have to know how to configure the
+00:23:59.240 DNS server but you don't need any fancy
+00:24:01.480 bidirectional communication with the
+00:24:03.000 backend servers in this model so that's
+00:24:04.760 nice but there's a price we pay for this
+00:24:08.320 Simplicity if we only do round robin
+00:24:11.120 where again we just spit out a different
+00:24:13.000 IP address each time and let me make
+00:24:15.400 this more concrete just so this isn't
+00:24:17.679 quite as abstract let me open up a
+00:24:19.480 terminal program here and do NS lookup
+00:24:22.679 for name server lookup of google.com
+00:24:25.000 this is exactly what Google does at
+00:24:27.520 least part their their load balancing
+00:24:30.440 solution is more sophisticated than this
+00:24:32.159 list suggests but indeed Google's DNS
+00:24:35.000 server returns multiple IP addresses
+00:24:36.960 each time so
+00:24:39.840 if this is so simple to implement what's
+00:24:43.399 the
+00:24:45.200 catch uh Axel well it's not a very smart
+00:24:48.200 solution
+00:24:49.279 because just there could be the case
+00:24:52.960 could be that one server gets all the
+00:24:55.039 really tough and hard requests that a
+00:24:57.480 lot processing power and the other ones
+00:24:59.640 just get the Fe the HTML files and
+00:25:01.880 there's no way to know that good so just
+00:25:03.799 by bad luck one of the servers could
+00:25:05.799 just get a really a real power user
+00:25:08.360 someone who's really doing something
+00:25:10.159 computationally difficult like I don't
+00:25:12.640 know uh what's a good examp sending lots
+00:25:16.039 of mail whereas someone else is just
+00:25:17.679 kind of logging in and poking around at
+00:25:19.399 a much slower rate and you we could come
+00:25:21.080 up with even more sophisticated examples
+00:25:22.720 than that but over time server one might
+00:25:25.480 just happen to get more heavyweight
+00:25:28.320 users than other servers so what's the
+00:25:30.840 implication well round robin is still
+00:25:33.240 going to keep sending more and more
+00:25:35.039 users to that server one nth of the time
+00:25:38.399 just by nature of round robin so that's
+00:25:41.039 not so good um what
+00:25:44.919 else causes
+00:25:47.480 problems here or what else breaks
+00:25:53.559 potentially so back to the lecture zero
+00:25:56.039 story I type something.com I hit enter
+00:25:58.720 my browser sends a request to the DNS
+00:26:00.880 server or my operating system sends a
+00:26:02.480 request to the DNS server gets the IP
+00:26:04.159 address and in this model it's the IP
+00:26:06.520 address of one of these servers then I
+00:26:09.200 send my packet as Jack proposed to that
+00:26:11.600 particular server get back a response
+00:26:14.039 stories ends but then a few seconds
+00:26:16.039 later I visit another link on
+00:26:18.000 something.com and hit enter which part
+00:26:20.320 of the story now
+00:26:22.080 changes Jack is it now going to send to
+00:26:25.679 the same server request do it send to a
+00:26:28.799 new server good
+00:26:31.960 question where it's coming from so what
+00:26:34.960 how does the story change and that'll
+00:26:36.360 give us the answer here Axel well it has
+00:26:38.559 to send it to
+00:26:40.600 Aver oh ideally yes so if you want a
+00:26:43.159 truly uniform distribution across all n
+00:26:45.320 servers then the DNS server has to
+00:26:47.039 return another response and I'd argue
+00:26:48.840 the DNS server will return a different
+00:26:51.039 response the next time it is queried but
+00:26:54.679 oh oh it's not queried why because it's
+00:26:58.399 saved or no but
+00:27:01.159 it's IP address
+00:27:03.399 isor Open Session it's it's really
+00:27:06.240 useless to query the DNS server for the
+00:27:08.440 same thing over and over again good so
+00:27:09.960 recall these caches back in lecture Z we
+00:27:12.279 talked about the implications of the
+00:27:14.159 good parts of caching whereby as ael's
+00:27:16.679 proposing there's no reason for Chrome
+00:27:18.279 or IE to send the same DNS request every
+00:27:21.080 single time you click a link on
+00:27:23.120 something.com that would just be a waste
+00:27:24.640 of time um you're going to lose some
+00:27:26.320 number of milliseconds every time time
+00:27:27.799 that happens or worse yet a second or
+00:27:29.360 two so instead your operating system
+00:27:31.760 typically caches these responses your
+00:27:33.840 browser typically caches these responses
+00:27:36.240 as well and so you just don't need to do
+00:27:38.480 those lookups so if you do happen to be
+00:27:40.480 that power user who's doing a heck of a
+00:27:42.360 lot of work of whatever sort on server
+00:27:45.240 one the next guy is going to be sent to
+00:27:47.960 server two not you with your subsequent
+00:27:50.559 requests so caching too can contribute
+00:27:53.120 to a disproportionate amount of load on
+00:27:55.080 certain servers largely and due to to
+00:27:57.960 bad luck indeed in DNS we didn't spend
+00:28:00.559 much time on this particular detail but
+00:28:02.320 there's typically expiration times ttls
+00:28:04.760 time to live values associated with an
+00:28:07.679 answer from a DNS server and that's
+00:28:09.600 typically an hour or five minutes or a
+00:28:12.240 day it totally depends on who controls
+00:28:14.039 the DNS server what that value is but
+00:28:16.080 that suggests too that if you are this
+00:28:18.480 power user on server one it might be a
+00:28:20.600 few minutes or hours or even days until
+00:28:23.360 you get assigned to some other server
+00:28:26.200 simply because you're TTL has expired by
+00:28:29.279 then so it's nice and simple we can do
+00:28:31.200 it with a simple configuration change
+00:28:32.960 but it doesn't necessarily solve all of
+00:28:34.840 our problems so in fact the approach
+00:28:36.360 Axel proposed first is actually pretty
+00:28:39.080 good whereby you don't use dns-based
+00:28:41.559 round robin rather a more sophisticated
+00:28:44.480 approach would be to let the load
+00:28:45.880 balancer decide to whom to send you in
+00:28:48.440 the back end and the load balancer can
+00:28:49.840 make that decision using any number of
+00:28:51.720 her istics it could even use round robin
+00:28:54.080 or Randomness because at that point you
+00:28:56.200 don't have to worry about caching issues
+00:28:58.279 because the DNS server has only returned
+00:29:00.080 one IP so but that still leads you to
+00:29:02.960 the risk that you'll be putting too much
+00:29:04.720 load on some server so we could take for
+00:29:06.960 instance server load into account at
+00:29:08.919 that point but there is something else
+00:29:10.559 that breaks if we fast forward
+00:29:11.840 mid-semester to when we started talking
+00:29:13.480 about cookies and
+00:29:16.399 HTTP and sessions in
+00:29:19.600 PHP to spark discussion I propose that
+00:29:23.200 sessions have just broken in PHP if our
+00:29:26.159 backend servers are PHP based
+00:29:30.080 websites and they are using the session
+00:29:33.960 super Global load balancing seems to
+00:29:36.360 break this model why Jack because now
+00:29:39.320 the different different servers have
+00:29:41.640 different people sessions so Al one
+00:29:43.960 might have my session if I then am
+00:29:46.919 redirected from server one to server two
+00:29:49.320 server two might not have my session
+00:29:51.880 exactly so sessions recall tend to be
+00:29:54.559 specific to the given machine we saw
+00:29:56.320 examples involving sltm which is a
+00:29:58.120 temporary directory on a Linux system
+00:30:00.039 where sessions are typically saved as uh
+00:30:02.399 text files serialized text files so that
+00:30:05.360 means though that your session might be
+00:30:06.960 sitting on the hard drive of server one
+00:30:08.960 and yet if by a random chance you are
+00:30:10.919 sent via round robin into server two or
+00:30:12.840 server three instead of server one in
+00:30:15.440 the worst case you're going to see the
+00:30:16.840 same website but you're going to be told
+00:30:18.519 to log in again for instance because
+00:30:20.120 that Server doesn't know that you've
+00:30:21.600 logged in more okay fine you kind of
+00:30:23.559 bite your tongue and you type in your
+00:30:25.640 username and password again and hit
+00:30:26.919 enter and suppose you're a really good
+00:30:29.240 sport and you do this for all end
+00:30:30.720 servers you have no idea why
+00:30:32.240 something.com keeps prompting you to log
+00:30:34.039 in but eventually you will have a
+00:30:35.640 session cookie on all of those servers
+00:30:37.919 the catch then though is that if
+00:30:39.559 something.com is an e-commerce site and
+00:30:41.600 you're adding things to your shopping
+00:30:42.840 cart now you literally have put a book
+00:30:44.799 in your cart over here a different book
+00:30:46.679 in this card a different book in this
+00:30:48.200 card and when you check out you can't
+00:30:49.960 check out the Aggregates so this is a
+00:30:52.640 very non-trivial problem now Axel um but
+00:30:56.120 this wouldn't happen if you
+00:30:57.840 if you had dedicated machines
+00:30:59.440 Distributing dedicated files one machine
+00:31:01.880 running PHP and then one maching all the
+00:31:04.320 images very true so if we have
+00:31:06.360 horizontally scaled in the sense that we
+00:31:08.120 factored out disparate services this is
+00:31:10.080 our PHP server this is our uh GIF server
+00:31:13.000 this is our video server then indeed
+00:31:15.039 this problem would not arise because
+00:31:16.760 presumably all the the PHP traffic would
+00:31:19.120 get routed to the PHP server but an
+00:31:21.519 obvious push back to that solution is
+00:31:24.159 what you're Isaac well if one of them
+00:31:27.919 crashes you lose all images okay good so
+00:31:31.480 there's no redundancy which is not good
+00:31:33.080 for uptime if anything breaks Axel and
+00:31:35.919 also well at some point in time if you
+00:31:39.120 get popular enough that one PHP server
+00:31:41.159 is not going to be able to handle
+00:31:42.320 everything
+00:31:43.679 good then the story is the same as soon
+00:31:45.880 as you get popular you have too much
+00:31:47.519 load for a single PHP server then we
+00:31:49.399 have to solve this problem anyway so how
+00:31:52.519 do we go about solving this problem this
+00:31:54.760 seems to be a real pain this one
+00:31:58.120 and to be clear the problem now is that
+00:31:59.960 in as much as sessions are typically
+00:32:02.000 implemented per server in the form of
+00:32:04.200 like a text file like we saw in sltm
+00:32:08.039 then you can't really use round robin
+00:32:10.880 you can't really use loow true load
+00:32:13.399 balancing taking into account each
+00:32:14.799 server's load because you need to make
+00:32:16.240 sure that Alice if she's initially sent
+00:32:18.880 to server one subsequently gets sent to
+00:32:20.960 server one again and again and again for
+00:32:23.440 at least you know an hour or a day or
+00:32:25.600 some amount of time so that her is
+00:32:27.480 useful
+00:32:34.200 Jack started there and excellent yes so
+00:32:37.919 absolutely we could just continue this
+00:32:39.880 idea of factorization and factor out not
+00:32:42.799 the various types of files but a service
+00:32:45.200 like session States so if we instead had
+00:32:47.799 a file server you know like a big
+00:32:49.679 external hard drive so to speak that is
+00:32:52.480 connected to all of the servers one and
+00:32:54.559 two and three so that anytime they store
+00:32:57.200 session data they store it there instead
+00:33:00.159 of on their own hard drive then this way
+00:33:02.120 we could share state so indeed that
+00:33:04.519 could be a solution here
+00:33:06.679 Axel I I don't know if a load balancer
+00:33:09.799 has that function but maybe the instead
+00:33:11.600 of having an extra server that all the
+00:33:13.679 other servers need query load balancer
+00:33:16.399 because all traffic goes through that
+00:33:17.880 anyhow but if the load balancer session
+00:33:20.840 okay so that's not bad at all so we
+00:33:22.440 already have a man in the middle here
+00:33:23.919 it's a black box but there's no reason
+00:33:25.399 it couldn't be a server with hard dis
+00:33:27.480 so want to put the sessions on the load
+00:33:29.120 balancer that could absolutely work so
+00:33:31.279 let me be difficult then and whether we
+00:33:33.360 put the sessions in the load balancer or
+00:33:35.480 whatever that it's no longer a load
+00:33:36.880 balancer then it's obviously doing more
+00:33:38.279 it's more of a a server that happens to
+00:33:40.080 be balancing load and storing sessions
+00:33:42.320 whether we put sessions there in that
+00:33:44.080 black box or elsewhere in a new box on
+00:33:46.279 the screen we seem to have introduced uh
+00:33:51.080 weakness now in our Network topology
+00:33:54.039 because what if that machine breaks
+00:33:57.679 it would seem to be the case that even
+00:33:59.279 though we have n servers which in theory
+00:34:01.360 those guys are never all going to die at
+00:34:03.120 once assuming that it's not the power
+00:34:05.080 electricity or something stupid like
+00:34:06.519 that that's somehow related to all of
+00:34:08.679 them but odds are they're not all just
+00:34:10.599 going to up and die simultaneously so we
+00:34:12.599 have really good redundancy in our
+00:34:14.000 server model right now but as soon as we
+00:34:15.960 introduce just a database or file server
+00:34:18.079 for our sessions if that guy dies then
+00:34:21.918 what was the point of spending all this
+00:34:23.119 money on all these backend servers our
+00:34:25.320 whole site goes down because we have no
+00:34:27.199 ability to remember that people are
+00:34:28.280 logged in if we can't remember they're
+00:34:29.520 logged in no one can buy anything so how
+00:34:31.760 do we fix that problem so we've solved
+00:34:33.679 one problem but if you think of that
+00:34:35.320 sort of old uh visual where you have
+00:34:38.159 like a garden hose with lots of leaks in
+00:34:39.839 it and you plug one of them with one
+00:34:41.679 hand all of a sudden a new leak Springs
+00:34:43.359 up elsewhere that's kind of what's
+00:34:44.839 happened here we've solved the problem
+00:34:46.960 of shared state but now we've sacrificed
+00:34:50.199 some uh some robustness some redundancy
+00:34:54.199 how do we now fix the
+00:34:55.879 ladder
+00:35:03.240 Exel probably not
+00:35:14.200 the okay good so we could just use a
+00:35:17.800 sort of different approach to storing
+00:35:19.440 our data and rather than just store it
+00:35:21.720 on the hard disk as usual we could use
+00:35:23.400 something called raid so actually this
+00:35:24.800 is a good way to tie in the thing we
+00:35:26.480 skipped over a moment ago let me just
+00:35:29.160 pull up something to write on
+00:35:31.920 here
+00:35:35.880 uh
+00:35:37.480 so redundant array of independent discs
+00:35:40.839 is a technology more succinctly known as
+00:35:43.000 raid raid can actually be used in
+00:35:44.960 desktop computers these days um even
+00:35:47.200 though it's not all that common some
+00:35:48.839 companies like Dell and apple make it
+00:35:51.319 relatively easy to use Raid on your
+00:35:53.440 system and what does this mean well raid
+00:35:55.440 can come in a few different forms
+00:35:56.960 there's something called raid zero
+00:35:58.800 there's something called raid 1 there's
+00:36:00.839 something called raid five there's
+00:36:02.440 something called raid six there's
+00:36:03.880 something called RAID 10 and there's
+00:36:05.200 even more but these are some of the
+00:36:07.040 simplest ones to talk about so all of
+00:36:09.960 these techn all of these variants of
+00:36:12.280 raid assume that you have multiple hard
+00:36:14.520 drives in your computer for different
+00:36:16.119 purposes potentially so in the world of
+00:36:18.240 raid one of raid zero you typically have
+00:36:21.319 uh two hard drives that are of identical
+00:36:23.680 size terabyte 2 terabytes 512 me G
+00:36:27.040 whatever it is two identical hard drives
+00:36:30.119 and you do what's called stripe data
+00:36:32.880 across them whereby every time the
+00:36:35.079 operating system wants to save a file
+00:36:36.880 especially big files it will first write
+00:36:39.079 to this drive a bit then to this one
+00:36:41.319 then to this one then to this one the
+00:36:43.000 motivation being these hard drives are
+00:36:44.880 typically large and mechanical with
+00:36:46.640 spinning platters like we discussed
+00:36:48.599 earlier and so it might take this guy a
+00:36:50.720 little while to write out some number of
+00:36:53.240 bits now it's going to be split second
+00:36:54.800 in reality but that's a split second we
+00:36:56.480 don't really have when we're trying to
+00:36:57.680 service lots of users so striping allows
+00:37:00.119 me to write some data here then here
+00:37:02.079 then here then here then here then here
+00:37:04.200 effectively doubling the speed at which
+00:37:06.160 I can write files especially large ones
+00:37:07.920 to diss so raid zero is nice for
+00:37:10.280 performance however raid one gives you a
+00:37:12.440 very different property with raid one
+00:37:14.040 you still have two hard drives but you
+00:37:16.640 mirror data so to speak across them so
+00:37:19.240 that anytime you write out a file you
+00:37:21.440 store it both places simultaneously
+00:37:24.160 there's a bit of performance overhead to
+00:37:25.880 writing it in two places albe it in
+00:37:27.960 parallel but the upside now is that
+00:37:30.000 either of these drives can die and your
+00:37:32.760 data is still perfectly intact and it's
+00:37:34.839 actually an amazing technology because
+00:37:37.000 if even if you just have this in your
+00:37:38.359 desktop computer you have two drives one
+00:37:40.440 of them dies just because of bad luck it
+00:37:42.359 was there was a defect or it's multiple
+00:37:44.160 years old and it just upped and died so
+00:37:46.160 long as the other one is still working
+00:37:47.800 the theory behind raid is that you can
+00:37:49.680 then run to the store buy another hard
+00:37:51.839 drive that's at the same size or bigger
+00:37:54.040 plug it into your computer boot back up
+00:37:57.240 and most typically automatically The
+00:38:00.160 Raid array will rebuild itself whereby
+00:38:03.599 all of the data that's on the remaining
+00:38:05.400 drive will copy itself automatically
+00:38:07.240 over to the new one and after a few
+00:38:08.880 minutes or hours you're back to a safer
+00:38:11.480 place whereby now even the other Drive
+00:38:13.560 can up and die sometimes you have to run
+00:38:15.040 a command or choose a menu option to
+00:38:16.760 induce that but typically it's automatic
+00:38:18.880 you can do it even sometimes in some
+00:38:20.400 machines while the computer's still on
+00:38:22.319 so you don't even have to suffer any
+00:38:23.640 downtime so that's great RAID 10 is a
+00:38:26.560 essentially the combination of those two
+00:38:27.960 you typically use four drives and you
+00:38:29.720 have both striping and redundancy so you
+00:38:32.119 sort of get the best of both worlds but
+00:38:33.960 costs you twice as much because you need
+00:38:35.400 twice as many hard diss raid five and
+00:38:37.560 raid six are kind of nice middle grounds
+00:38:40.040 with raid one uh or nice variants of
+00:38:42.280 raid one whereby raid one's kind of
+00:38:43.920 pricey right rather than buy two one
+00:38:46.880 hard drive I literally have to spend
+00:38:48.400 twice as much and get two hard drives
+00:38:50.200 raid five is a little more versatile
+00:38:53.119 whereby I typically have say three
+00:38:55.200 drives four drives five drives but only
+00:38:58.040 one of them is used for redundancy so if
+00:39:00.800 I get five 1 tbte drives I have four
+00:39:04.880 terabytes of usable space so I'm only
+00:39:07.640 sacrificing oneth in that case of my
+00:39:10.000 available disc capacity whereas in raid
+00:39:12.240 one you're sacrificing one one over one
+00:39:14.880 half so 50% of it so raid five you just
+00:39:17.400 get better economy of scale whereby you
+00:39:19.040 can grow bigger and you still have some
+00:39:22.000 redundancy so in raid five if you have
+00:39:24.440 three or four or five hard drives in in
+00:39:26.560 the array one of them can die any of
+00:39:28.920 them you run to the store put in a new
+00:39:30.760 one and you haven't lost any data raid
+00:39:33.000 six is even better what does raid six do
+00:39:36.160 do you think Axel I think two drives can
+00:39:38.839 die exactly in raid six any two drives
+00:39:41.359 can die you still won't have lost any
+00:39:43.319 data and so long as you run to the store
+00:39:44.880 fast enough and put in one or both
+00:39:46.240 drives again you'll be good to go of
+00:39:48.560 course the price you pay with rate six
+00:39:50.040 is literally another hard drive but at
+00:39:51.880 least now you can maybe sleep a bit
+00:39:53.200 better at night knowing that man two of
+00:39:55.119 my hard drives has to die before I have
+00:39:57.200 to really worry about this so these are
+00:40:00.440 really nice Technologies and so as Axel
+00:40:02.480 proposes here the upside of using
+00:40:04.520 something like that in whatever uh file
+00:40:07.319 server we're storing our shared sessions
+00:40:09.240 is we can at least decrease the
+00:40:10.560 probability of downtime at least related
+00:40:12.880 to hard diss unfortunately it still has
+00:40:16.280 a power cord that someone could trip
+00:40:17.800 over or the power supply could die it
+00:40:19.760 still has Ram that could go on the fritz
+00:40:21.520 a motherboard that could die any number
+00:40:23.319 of things could still happen but at
+00:40:25.200 least we can throw redundant inside of
+00:40:27.200 the confines of a single server and this
+00:40:29.079 can definitely help with our uptime and
+00:40:31.640 with our robustness and indeed with
+00:40:33.520 actual servers that you would buy for a
+00:40:35.400 data center not so much the home it's
+00:40:38.000 very common for computers to have not
+00:40:40.000 only multiple hard drives and lots of uh
+00:40:43.000 multiple Banks of RAM and they would
+00:40:45.520 often have multiple power supplies as
+00:40:48.200 well and it's actually a really cool
+00:40:49.480 technology there too if one of your
+00:40:50.839 power supplies dies you can literally
+00:40:52.760 pull it out the machine keeps running
+00:40:54.680 you put in a new one and then it spreads
+00:40:56.880 the amperage across two power supplies
+00:40:59.079 once both are back up and running all
+00:41:01.240 very hot swappable amazing technology
+00:41:03.520 these days and as an aside if you still
+00:41:04.960 own a desktop computer there is no
+00:41:06.520 reason you shouldn't use Raid these days
+00:41:08.119 it is just very good practice since it
+00:41:10.520 will uh allow you to avoid downtime and
+00:41:13.480 data loss with higher
+00:41:15.400 probability okay but someone tripped
+00:41:18.720 over the power cord someone tripped over
+00:41:20.640 both power cords in the case of
+00:41:22.119 redundant power suppli so axle solution
+00:41:24.599 and even mine with redundant power
+00:41:25.960 supply hasn't solved the problem of
+00:41:28.119 shared storage becoming all of a sudden
+00:41:31.079 a single point of failure so what else
+00:41:33.880 could we do to still get the property of
+00:41:37.400 shared state so it doesn't matter what
+00:41:39.319 backend server I end up on but I instead
+00:41:42.480 get I still get the ability to suffer
+00:41:46.240 some downtime well shared storage is can
+00:41:48.240 to come in a bunch of different ways so
+00:41:50.040 we talked really about things as a file
+00:41:51.880 server but this can be incarnated with
+00:41:53.760 very specific Technologies and just to
+00:41:55.240 Rattle them off even though we won't
+00:41:56.560 talk about them in much technical detail
+00:41:58.560 fiber channel FC is a very fast very
+00:42:01.800 expensive technology that you can use in
+00:42:04.200 offices and data centers not so much the
+00:42:06.040 home to provide very fast shared storage
+00:42:08.880 across servers so that's just one type
+00:42:10.520 of file server if you will um I scuzzy
+00:42:13.079 is another technology that uses uh IP
+00:42:16.200 Internet Protocol and uses ethernet
+00:42:18.280 cables to exchange data with servers so
+00:42:20.440 that's a nice somewhat cheaper way of
+00:42:22.480 exchange of having a shared file server
+00:42:25.559 that um uh that can be used by multiple
+00:42:29.520 actually in the case of iuz you
+00:42:30.800 typically use it with single servers um
+00:42:33.000 so let me retract that that is not a
+00:42:34.440 solution to our current cookie problem
+00:42:36.640 um but what about MySQL right we use
+00:42:38.760 that for a couple weeks MySQL seems to
+00:42:42.400 be a nice candidate because it's already
+00:42:43.839 a separate server potentially could not
+00:42:46.000 the backend servers just write their
+00:42:48.599 session objects to a database they
+00:42:51.359 definitely could so just because you're
+00:42:53.480 storing things in a just because we
+00:42:56.240 usually store things like user data and
+00:42:58.520 user generated data in a database
+00:43:00.040 doesn't mean we can't store metadata
+00:43:01.520 like our cookie information as well or
+00:43:04.359 that too comes from users though NFS
+00:43:06.359 Network file system this is just a
+00:43:07.960 protocol that you can use to implement
+00:43:10.200 the idea that Axel proposed of a shared
+00:43:12.359 file system it just means you've got one
+00:43:14.079 server and you're exposing your hard
+00:43:16.079 disk to multiple other computers but
+00:43:18.680 again we haven't really solved the
+00:43:20.040 problem of share of downtime so what's
+00:43:24.520 the most obvious way of mitigating the
+00:43:27.559 risk that your single file server will
+00:43:29.920 go
+00:43:31.680 down Axel keep the cop of session loc
+00:43:35.960 good right if it's not if you don't have
+00:43:38.800 um if you're worried about the one file
+00:43:40.280 server going down well the obvious
+00:43:41.839 solution even though money um and some
+00:43:44.520 technical complexity will just get two
+00:43:46.400 now somehow you have to figure out how
+00:43:47.760 to sync the two so that one has a copy
+00:43:51.400 of the other's data and vice versa so
+00:43:53.559 let's actually come back to that issue
+00:43:55.040 it's generally known as rep application
+00:43:56.920 but it is something we can potentially
+00:43:59.400 achieve but before we segue to um
+00:44:05.000 distribution of things let's finish out
+00:44:08.200 this load balancer question so how do
+00:44:10.640 you go about implementing this black box
+00:44:12.680 well these days you actually have a
+00:44:13.760 bunch of options um in software you can
+00:44:16.079 do things relatively easily with a
+00:44:17.839 browser pointing and clicking using
+00:44:20.040 things like Amazon's elastic load
+00:44:21.839 balancer a scenario for which we'll talk
+00:44:23.760 about a bit later ha proxy High
+00:44:26.079 availability proxy is free open source
+00:44:28.200 software that you can run on a server
+00:44:30.040 that can do load balancing as well using
+00:44:31.960 any either of the heris stics we
+00:44:33.559 discussed earlier round robin or
+00:44:35.319 actually taking load into account
+00:44:36.640 somehow um Linux virtual server LVS is
+00:44:39.400 another free software a piece of
+00:44:41.400 software you can use and then in the
+00:44:42.800 world of Hardware people have made big
+00:44:44.839 business out of load balancers Barracuda
+00:44:47.000 Cisco Citrix F5 are some of the most
+00:44:49.119 popular vendors here um most of whom are
+00:44:51.800 atrociously overpriced for what they do
+00:44:54.280 so case in point like Citrix is a
+00:44:57.000 popular company that sells load
+00:44:58.400 balancers take a guess as to what a load
+00:45:01.240 balancer might cost you these days it's
+00:45:02.800 a highly variable range but there's
+00:45:04.520 different models but take a guess how
+00:45:07.240 much did that black bux cost Isaac in
+00:45:09.359 the thousands definitely in the
+00:45:11.400 thousands
+00:45:14.319 indeed in fact we have a small one so to
+00:45:17.480 speak on a small one relatively speaking
+00:45:19.680 on campus that was
+00:45:22.800 $220,000 and guess what that one's cheap
+00:45:27.000 so you can literally spend on these
+00:45:28.359 kinds of things granted not this is this
+00:45:30.079 is not what the costs that await you
+00:45:31.920 right after the semester ends today um
+00:45:34.200 but $100,000 for a load balancer or even
+00:45:37.680 generally a pair of load balancers so
+00:45:39.520 that either of them can die and the
+00:45:41.160 other one can stay alive so in the world
+00:45:43.000 of Enterprise Hardware these ideas we're
+00:45:45.079 talking about are ridiculously priced
+00:45:47.119 typically because of support contracts
+00:45:49.359 and the like so just realize software is
+00:45:51.760 number one on the list because there are
+00:45:53.559 other ways to achieve this much more
+00:45:55.359 inexpensive indeed for years um one of
+00:45:57.640 the courses I teach we used ha proxy to
+00:46:00.880 balance load because it was so
+00:46:02.079 relatively easy to set up and 100% free
+00:46:04.800 so realize these same ideas can be both
+00:46:06.640 bought and set up uh on your own quite
+00:46:10.480 readily these days all right um let's
+00:46:15.160 pause here and when we come back we'll
+00:46:16.640 take a look at some issues of like
+00:46:18.000 caching of replication in databases and
+00:46:20.079 also how we can speed up PHP a bit let's
+00:46:22.520 take our five minute break
+00:46:24.800 here
+00:46:27.480 all right we are back and I almost
+00:46:29.160 forgot we have one other solution to
+00:46:31.040 this problem of the need for sticky
+00:46:33.599 sessions sticky sessions meaning that
+00:46:36.079 when you visit a website multiple times
+00:46:39.599 your session is somehow preserved even
+00:46:42.400 if there are multiple backend servers so
+00:46:45.240 shared storage was the idea we really
+00:46:47.200 vetted quite a bit and we didn't quite
+00:46:49.960 get to a perfect solution since even
+00:46:52.359 though we factored out the storage and
+00:46:55.839 and put everyone's cookies or session
+00:46:57.640 objects on the same server we feels like
+00:46:59.520 we need some redundancy but we'll come
+00:47:01.079 back to that in the context of MySQL in
+00:47:03.000 just a bit but what about cookies I
+00:47:05.720 propose that cookies themselves could
+00:47:09.079 offer a solution to the problem of
+00:47:12.200 sticky sessions and again Sticky session
+00:47:14.359 means even if you visit a website
+00:47:17.559 multiple times you're still going to end
+00:47:19.839 up with the same session object or more
+00:47:21.440 specifically you're still going to end
+00:47:22.599 up on the same backend server
+00:47:33.559 Axel which server you want to go to in a
+00:47:36.520 cie
+00:47:38.160 okay store everything in cookies but
+00:47:40.839 that's that's store okay yeah so storing
+00:47:43.359 everything in cookie is probably bad
+00:47:45.280 because one then it's really starting to
+00:47:47.119 violate privacy because rather than
+00:47:48.800 store a big key you're going to store
+00:47:50.400 like the isbns of all of the books in
+00:47:52.280 your shopping cart and that might be
+00:47:53.559 fine but feels like your roommates and
+00:47:55.119 family members don't don't need to know
+00:47:56.720 what is in your cookies moreover cookies
+00:47:58.839 typically have a finite size of a few
+00:48:01.079 kilobytes so there's definitely going to
+00:48:02.359 be circumstances in which you just can't
+00:48:03.760 fit everything you want to in the cookie
+00:48:05.880 so you know an interesting idea but
+00:48:07.599 probably not the best so you could store
+00:48:09.680 the ID of the server in a cookie so that
+00:48:12.920 the user the second and third and fourth
+00:48:14.839 times they visit your website as by
+00:48:16.680 following links or coming back some
+00:48:19.040 other time they are going to present the
+00:48:22.240 equivalent of a hand stamp saying hey I
+00:48:24.119 was on backend server one send me there
+00:48:27.160 again so that's a pretty nice idea there
+00:48:29.440 is one at least one downside here what
+00:48:32.960 do you like what do you not like
+00:48:34.480 potentially about this idea of storing
+00:48:35.960 in a cookie that gets put on the user's
+00:48:38.160 browser that they subsequently transmit
+00:48:40.079 back to you the number of or the ID of
+00:48:42.920 the server to which they should be
+00:48:47.240 sent maxel well for one expiration
+00:48:50.559 expiration in what sense well cookie
+00:48:53.559 expires Okay so eventually cookie is
+00:48:56.200 going to expire though we saw a couple
+00:48:58.520 lectures ago we could make it expire in
+00:49:01.000 10 years if we really wanted to and
+00:49:03.559 frankly we're never going to avoid that
+00:49:05.000 even if we had a single server cookies
+00:49:06.640 could eventually expire so at least
+00:49:08.480 that's not a new problem so I'm not too
+00:49:09.960 worried about expiration now because
+00:49:12.359 that's not a problem new to us simply
+00:49:15.520 because of load
+00:49:18.799 balancing does anything not feel right
+00:49:21.520 about storing the ID of the server in
+00:49:23.359 the
+00:49:24.520 cookie
+00:49:32.559 yeah so if we just put like the backend
+00:49:34.559 IP so the private IP address in the
+00:49:36.680 cookie you know what if the IP changes
+00:49:38.559 what if that uh what if the IP changes
+00:49:40.760 so that's a little problematic and it's
+00:49:42.599 also one of these principled things like
+00:49:44.720 you don't really need to reveal to the
+00:49:46.240 world what your IP address scheme is
+00:49:48.480 it's not necessarily something they
+00:49:50.040 could exploit but it's just the whole
+00:49:52.079 world doesn't need to know that moreover
+00:49:54.040 we can implement the same idea by still
+00:49:56.319 storing a cookie on the user's computer
+00:49:57.880 but why don't we take the PHP approach
+00:49:59.559 of let's just store a big random number
+00:50:01.839 and then have the load balancer remember
+00:50:03.960 that that big random number belongs to
+00:50:05.799 server one and this other big random
+00:50:07.559 number belongs to server two and so
+00:50:10.000 forth so a little more work on the load
+00:50:11.880 balancer but in this way then we're
+00:50:13.680 really not putting any state that might
+00:50:17.040 change or might be a little privacy
+00:50:19.079 revealing on the actual user's computer
+00:50:21.559 moreover we also take away the ability
+00:50:23.359 for them to spoof that cookie
+00:50:26.040 just to get access to some other server
+00:50:28.240 now whether or not they could do
+00:50:29.200 anything with that uh trick is unclear
+00:50:31.839 but at least we take the bill away that
+00:50:33.720 ability Al together so there's no
+00:50:35.200 surprises all right so cookies indeed
+00:50:37.520 are something that these black boxes of
+00:50:39.240 load balancers tend to do whereby you
+00:50:41.359 can configure them to insert a cookie
+00:50:43.960 themselves it doesn't just have to be a
+00:50:45.440 back-end web server that generates
+00:50:46.920 cookies the load balancer similarly
+00:50:49.079 could be inserting a cookie with the set
+00:50:51.599 cookie header that the end user then
+00:50:54.440 subsequently sends back so that we can
+00:50:56.920 remember what backend server to send the
+00:50:58.960 user to now if the user has cookies
+00:51:00.760 disabled well then this whole system
+00:51:02.280 breaks down but again so does a lot of
+00:51:04.720 functionality we've discussed thus far
+00:51:06.640 this semester but there are sometimes
+00:51:08.440 some workarounds so a word on PHP PHP
+00:51:12.240 and interpreted languages in general
+00:51:13.760 tend to get a bad WAP for performance
+00:51:15.960 because they tend not to be as high
+00:51:17.359 performing as a compiled language like
+00:51:18.960 C++ or C or the like however there are
+00:51:22.160 some ways to mitigate this there's this
+00:51:23.880 notion of PHP acceleration
+00:51:26.040 whereby you can run a PHP program The
+00:51:29.760 Source Code Through php.exe The
+00:51:32.599 Interpreter on the system and it turns
+00:51:34.760 out that PHP does typically compile that
+00:51:37.200 file in a sense down to something that's
+00:51:39.119 more efficiently executed much like Java
+00:51:41.160 compile something down to something
+00:51:42.760 called bik code but you typically PHP
+00:51:46.680 throws the results of that compilation
+00:51:49.240 away whereby it does it again and again
+00:51:52.079 for every subsequent request however
+00:51:54.040 with very simple
+00:51:56.280 uh with relatively straightforward and
+00:51:58.760 freely available software you can
+00:52:00.760 install a PHP accelerator here are just
+00:52:03.079 four possibilities that essentially
+00:52:05.640 eliminate that discarding of the PHP op
+00:52:09.000 codes and instead keep them around so
+00:52:11.119 another words the first time someone
+00:52:12.599 visits your site the PHP file is going
+00:52:14.760 to be interpreted and some op codes for
+00:52:16.960 performance generated but they're not
+00:52:19.400 going to be thrown away because the next
+00:52:21.119 time you or someone else visits the site
+00:52:23.079 that PHP file is not going to have to be
+00:52:24.880 rep first and reinterpreted the op codes
+00:52:27.280 are just going to be executed so you get
+00:52:28.960 the benefit of some added performance
+00:52:30.880 now the only gotcha is if you ever
+00:52:32.319 change any of your. PHP files you have
+00:52:35.760 to uh throw away the cached op codes but
+00:52:40.200 uh these various tools typically do that
+00:52:42.280 for you python has a similar mechanism
+00:52:44.200 where you'll get py files or your source
+00:52:46.440 code files but pyc files are the
+00:52:49.799 compiled versions that can be executed
+00:52:51.839 more quickly so the same idea as at play
+00:52:54.319 here so this is one of the these things
+00:52:55.599 that is relatively easy and free to
+00:52:58.079 enable and gives you all the more
+00:53:00.799 performance specifically the ability to
+00:53:02.599 handle all the more requests per second
+00:53:04.760 in the context of a PHP based website so
+00:53:07.720 what about caching too caching in
+00:53:09.359 general is a great thing it solved some
+00:53:10.960 of our DNS concerns early on but it
+00:53:12.799 introduced it others because caching can
+00:53:15.240 be a bad thing if some uh value has
+00:53:17.760 changed but you have the old one but
+00:53:19.960 caching can be implemented in the
+00:53:21.319 context of dynamic websites in a few
+00:53:23.160 different ways so I propose that through
+00:53:25.720 HTML through MySQL and through something
+00:53:27.839 called MCD we can achieve some caching
+00:53:30.240 benefits here so this is a screenshot of
+00:53:33.559 one of the most 1990s websites out there
+00:53:36.359 and this was not even taken in the 1990s
+00:53:38.240 this was taken a couple years ago and I
+00:53:40.079 just visited out of curiosity Craigslist
+00:53:41.760 today still looks the same so what's
+00:53:44.599 interesting about Craigslist though is
+00:53:46.040 that it is a dynamic website and that
+00:53:48.200 you can fill out a form and post a for
+00:53:50.640 sale ad or a roommate ad or the like and
+00:53:53.440 the website does actually change but
+00:53:55.760 it's if we zoom in on this and it's
+00:53:57.359 going to be a little blurry because of
+00:53:58.559 the screenshot the URL that's up there
+00:54:01.839 is actually do HTML even though it's
+00:54:04.680 barely readable at this resolution which
+00:54:07.000 is to suggests that Craigslist is
+00:54:09.799 apparently accepting user input through
+00:54:11.920 forms for instance whoever uh wrote up
+00:54:14.839 this uh job advertisement some time ago
+00:54:17.839 but then Craigslist is spitting it out
+00:54:19.960 as a HTML file as opposed to storing it
+00:54:24.760 where or in
+00:54:27.880 what
+00:54:34.160 Axel yeah so this is in stark contrast
+00:54:36.680 to what we've done for project zero
+00:54:39.040 project one using PHP as the back end
+00:54:41.920 whereby you store data like this like
+00:54:43.680 server side in maybe an XML file or more
+00:54:46.000 realistically in an in a mySQL database
+00:54:48.440 or similar and then you generate a page
+00:54:50.680 like this dynamically so why is
+00:54:53.359 Craigslist doing this apparently
+00:54:56.359 could just be they're stuck in the 90s
+00:54:58.000 but there's a compelling reason too AEL
+00:55:01.200 well if they store the actual HTML file
+00:55:03.839 then they don't have to regenerate it
+00:55:06.200 every time it's visited yeah exactly if
+00:55:08.160 they're storing the HTML file they just
+00:55:09.520 don't have to regenerate it every time
+00:55:11.200 it's Revisited so this itself is caching
+00:55:14.319 it's not caching in any particularly
+00:55:15.920 fancy way you're just generating the
+00:55:17.760 HTML and saving it something called like
+00:55:19.760 something. HTML and storing it on dis
+00:55:22.039 and the upside of this is that web
+00:55:23.559 servers like Apache are really really
+00:55:25.400 really good and fast at just spitting
+00:55:27.559 out bits just spitting out raw static
+00:55:30.599 content like a gif a JPEG an HTML file
+00:55:33.400 right the performance optimizations
+00:55:34.839 these days generally relate to the
+00:55:36.680 languages like PHP and Python and Ruby
+00:55:39.000 where you're trying to fine-tune
+00:55:40.079 Performance but if all you have to do is
+00:55:42.039 respond to a tcpi tcpip request with a
+00:55:45.240 bunch of bites from dis that's
+00:55:46.960 relatively straightforward these days
+00:55:48.640 and so they're taking advantage of the
+00:55:50.400 performance presumably of serving up
+00:55:52.480 static content but this comes at a cost
+00:55:55.599 what's the downside of this file based
+00:55:58.640 caching
+00:56:02.240 approach someone
+00:56:05.640 else nothing we've done thus far is sort
+00:56:08.400 of a complete win there's always a
+00:56:10.960 gotcha Lou space okay so space so we're
+00:56:14.599 storing it on disk and you know if
+00:56:16.440 you've ever posted on Craigslist they're
+00:56:18.280 also storing it somewhere in a database
+00:56:20.200 because they do let you go back and edit
+00:56:22.319 it it's just Craigslist is one of these
+00:56:25.280 where reads are probably much more
+00:56:27.319 common than writes indeed when people
+00:56:29.079 visit Craigslist they're probably
+00:56:30.319 flipping through Reading Pages as
+00:56:32.119 opposed to posting lots and lots and
+00:56:33.960 lots of ads all at the same time so
+00:56:37.000 there's some redundancy there that's
+00:56:38.680 unfortunate
+00:56:39.960 AEL
+00:56:41.640 yeah just build upon that you
+00:56:45.559 willing of code that you use on every
+00:56:48.079 page again plus it's not a very elegant
+00:56:50.599 solution to have a big folder on your on
+00:56:52.559 your server containing 10,000 CLS okay
+00:56:54.880 okay good so there's redundancy well
+00:56:56.760 actually with all these thousands of
+00:56:58.000 files there's redundancy too just in the
+00:56:59.960 basic stuff like you have the same HTML
+00:57:01.920 tag the same body tag the same link tag
+00:57:04.039 the same script tag in every single page
+00:57:07.319 if they're indeed just static HTML files
+00:57:09.599 so whereas you get some benefits of
+00:57:11.559 using something like PHP and recall our
+00:57:13.640 MVC discussion where we factored out
+00:57:15.440 template code like the header and the
+00:57:17.280 footer so that we started it one place
+00:57:19.160 and not thousands of places Craigslist
+00:57:21.680 is kind of sacrificing that feature and
+00:57:24.319 going with this instead so in the end
+00:57:26.079 it's probably a calculated tradeoff you
+00:57:27.920 get much better performance presumably
+00:57:30.280 from just sving up the static content
+00:57:32.280 but the price you pay is more disk space
+00:57:35.200 but at the same time you know for a few
+00:57:36.680 hundred dollars you can typically get
+00:57:37.839 even bigger hard drives these days so
+00:57:39.400 maybe that's actually the lesser of the
+00:57:41.039 evils but there is one got there's
+00:57:43.119 another big gotcha here if you've
+00:57:45.039 generated tens of thousands of
+00:57:46.480 Craigslist pages that look like this
+00:57:49.559 what's the implication now and maybe why
+00:57:51.280 are they stuck in the 90s well I decid
+00:57:54.400 to add we change the background color
+00:57:57.280 good change the design entirely which is
+00:57:59.599 necessary I can't do that without
+00:58:01.839 editing each one of those um 10,000
+00:58:04.599 files and that's that could be done
+00:58:06.559 automatically but it's much harder than
+00:58:08.440 just uh editing a generic template that
+00:58:10.760 generates it exactly if you want to
+00:58:12.319 change the Aesthetics of the page and
+00:58:14.000 add a background color change the CSS or
+00:58:16.559 make it the font something other than
+00:58:17.839 Times New Roman it's non-trivial now
+00:58:20.520 because assuming this is a fully intact
+00:58:22.720 HTML file with no server include
+00:58:25.319 mechanism no like require mechanism like
+00:58:27.599 you have in PHP you have to now change
+00:58:30.119 the background color in tens of
+00:58:32.599 thousands of files and less maybe you at
+00:58:34.960 least put it in a CSS file but even then
+00:58:37.359 if it's a less trivial change than color
+00:58:39.240 suppose you want to restructure the HTML
+00:58:41.119 of the page then you really have to do a
+00:58:42.839 massive find and replace or more
+00:58:45.119 realistically probably regenerate all
+00:58:47.160 10,000 plus pages and I'm we latched on
+00:58:50.520 to 10,000 arbitrarily but it's a lot of
+00:58:53.000 pages in this case so upsides and
+00:58:56.119 downsides they're one of the few people
+00:58:57.720 on the internet who do this particular
+00:58:59.480 approach um but it does have some value
+00:59:01.720 and I think the last time I read up on
+00:59:03.119 statistics they get by with relatively
+00:59:04.920 little Hardware as a result which is
+00:59:06.720 definitely compelling so myle query
+00:59:09.119 cache this is a mechanism that we didn't
+00:59:10.960 use but it's so easily enabled on a
+00:59:14.039 typical server with mySQL there's a file
+00:59:16.160 called my.cnf for your configuration
+00:59:19.200 file and you can simply add a directive
+00:59:21.559 like query cach type equals one and then
+00:59:24.319 restart the server to enable the query
+00:59:26.359 cache which pretty much does what it
+00:59:28.280 says the ne if you execute a command
+00:59:30.480 like select Fu from bar where baz equals
+00:59:33.839 123 that will be could be slow the first
+00:59:36.599 time you execute it if you don't have an
+00:59:38.119 index or if you have a really huge table
+00:59:42.160 but the next time you execute it if the
+00:59:44.000 query cache is on and that row hasn't
+00:59:46.160 changed the response is going to come
+00:59:47.839 back much more quickly so MySQL provides
+00:59:50.319 this kind of caching for identically
+00:59:52.520 executed queries which might certainly
+00:59:54.359 happen a lot if a user is navigating
+00:59:56.359 your website going forward and back
+00:59:58.640 quite a bit mcash is an even more
+01:00:01.039 powerful U mechanism um Facebook has
+01:00:04.400 made great use of this over the years
+01:00:06.079 especially initially mcash is a memory
+01:00:08.720 cache so it is a piece of software a
+01:00:11.079 server that you run on a server it can
+01:00:12.960 be on the same server as your web server
+01:00:15.079 it can be on a different box altogether
+01:00:17.119 but it essentially is a mechanism that
+01:00:19.160 stores whatever you want in Ram and it
+01:00:23.039 does this with in the PHP context with
+01:00:25.760 code like this so this mcash can be used
+01:00:28.160 by all sorts of languages here is php's
+01:00:31.559 own interface to it and you use mcash as
+01:00:34.319 follows you first connect to the mcash
+01:00:36.400 server using mcash connect which is very
+01:00:38.920 similar in spirit to mySQL connect which
+01:00:40.960 you might recall from a few lectures
+01:00:42.400 back then we try in this example to get
+01:00:45.440 a user so the context here is it's
+01:00:47.799 pretty expensive to do select star from
+01:00:49.760 users on my database table because I've
+01:00:52.240 got millions of users in this table and
+01:00:54.079 I'd really rather not execute that query
+01:00:56.799 more often than I have to I'd rather
+01:00:58.720 execute it once save the results in Ram
+01:01:01.760 and the next time I need that user go
+01:01:03.799 into the ram go into cache to get that
+01:01:05.839 user rather than touching the database
+01:01:07.880 so there's this sort of tier of
+01:01:10.280 performance objectives disc is slow
+01:01:12.960 right spinning discs especially slow but
+01:01:15.640 it's fast to serve up so generally you
+01:01:18.280 might want to store something instead of
+01:01:19.640 on disk you want to store it in a table
+01:01:21.720 that has indexes so that you can search
+01:01:24.760 it more quickly for instance think back
+01:01:26.319 to project zero the XML file it's
+01:01:28.559 relatively small but at the same time
+01:01:30.160 anytime you wanted to search it you had
+01:01:31.720 to load it from disc build up a Dom
+01:01:33.839 thanks to the simple XML API then search
+01:01:36.599 it kind of annoying it'd be nice if we
+01:01:38.520 could skip the disk step so that things
+01:01:40.599 would just be faster and thus was born
+01:01:42.240 MySQL in Project one MySQL is a server
+01:01:45.039 which means it's always running it's
+01:01:46.240 using some Ram so in that case you have
+01:01:48.520 the ability to execute queries on data
+01:01:51.279 that's hopefully in Ram but even if it
+01:01:53.200 isn't you at least have the opportunity
+01:01:54.880 to Define indexes primary Keys unique
+01:01:57.760 keys index Fields so that at least you
+01:01:59.960 can search that data more readily than
+01:02:01.640 you can with say XPath in XML so the
+01:02:04.520 next step is not even to use a database
+01:02:06.720 because database queries can be
+01:02:08.319 expensive relative to just a cash which
+01:02:10.880 is just a key value store I want to give
+01:02:13.000 you x equals y and the next time I ask
+01:02:15.039 for X you give me Y and I want it quick
+01:02:17.680 much faster than a database would return
+01:02:19.279 it so here we've gone and connected to
+01:02:21.000 the memory cache demon the server in the
+01:02:23.880 second line
+01:02:25.079 I am trying to get something from the
+01:02:27.039 cache the arguments to mem cach get take
+01:02:30.079 the first argument is a uh a reference
+01:02:34.440 to the cache that you want to grab
+01:02:35.920 something from and then dollar sign ID
+01:02:38.039 just represents something like one two3
+01:02:39.680 the ID of the user that I want to get if
+01:02:42.279 the user is null what's the implication
+01:02:45.039 apparently Isaac well you do the quy all
+01:02:49.160 over again okay good but in what case
+01:02:51.599 would uh user be null do you think um
+01:02:54.880 when they don't exist good when they're
+01:02:56.480 not in the cache when user One Two Three
+01:02:58.319 or whoever I'm looking for is not in the
+01:02:59.839 cache that variable is going to be null
+01:03:01.920 and so we do this if condition as Isaac
+01:03:03.680 says and here there's some somewhat
+01:03:05.599 familiar code PDO which relates to my
+01:03:07.960 SQL in our case um we connect to the
+01:03:11.079 database uh using that user and pass we
+01:03:13.640 then execute the query function in PDO
+01:03:16.760 in this case select star from users
+01:03:18.520 where ID equals ID I'm not using my I'm
+01:03:21.279 not um escaping ID because in this case
+01:03:24.039 I'm assuming that I know it's an integer
+01:03:25.799 so it's not a dangerous string just to
+01:03:27.680 be clear then I'm calling fetch to get
+01:03:29.960 back an associative array of my data the
+01:03:32.559 user's name email address ID whatever
+01:03:35.000 else I've got in my database but then
+01:03:37.119 the last thing I do before apparently
+01:03:40.240 nothing else because this is out of
+01:03:41.520 context before actually using that user
+01:03:44.440 for anything what am I doing with him
+01:03:46.720 Axel you're storing it in the exactly
+01:03:50.119 I'm storing a key value pair in the
+01:03:52.000 cache whereby the key is the the user's
+01:03:54.720 ID so this implies that there's an ID
+01:03:57.400 field in the user object that came back
+01:03:59.400 from the database from this line here
+01:04:01.799 and the value is the user object itself
+01:04:04.359 so again a memcache in this case is a
+01:04:06.440 key value storage mechanism and the next
+01:04:09.200 time I want to look up this user I want
+01:04:10.920 to look him up by his ID and case in
+01:04:14.079 point that's what I did in line two up
+01:04:16.480 top now caches are finite because Ram is
+01:04:21.079 finite and even disk is finite so what
+01:04:24.279 could happen eventually with my
+01:04:26.920 cash just by nature of that those
+01:04:29.839 constraints Axel it gets so big can't on
+01:04:33.039 Ma good So eventually the cash could get
+01:04:35.039 so big you can't keep it on the machine
+01:04:36.640 so what would be a reasonable thing to
+01:04:39.240 do at that point when you've run out of
+01:04:41.240 Ram or dis space for your
+01:04:46.079 cash you're the person implementing
+01:04:48.359 mcash itself now what do you do in that
+01:04:50.680 case you could just kind of quit
+01:04:52.559 unexpected error but that would kind of
+01:04:56.000 be bad and completely
+01:05:00.400 unnecessary what could you
+01:05:03.240 do is it
+01:05:06.559 sorry yeah so some kind of garbage
+01:05:08.799 collection and what which things would
+01:05:10.440 you collect what things would you uh
+01:05:12.839 remove from
+01:05:18.079 memory
+01:05:19.880 good so we can essentially expire
+01:05:22.240 objects based on when they were put in
+01:05:24.319 so if I put in user 123 yesterday and I
+01:05:28.279 haven't touched him since or needed him
+01:05:30.440 since and I need more space well out
+01:05:32.880 goes user 123 and I can reuse that space
+01:05:35.920 that memory for user 456 if user 456 is
+01:05:39.319 the next person I'm trying to insert
+01:05:41.359 into the cache so indeed this is a very
+01:05:43.240 common mechanism whereby the first one
+01:05:46.400 in is the first one out if that object
+01:05:49.440 has not been needed since by contrast if
+01:05:52.039 123 is just one of these power users who
+01:05:54.119 logging in quite a bit and he he he or
+01:05:56.920 she is logging in again and again and
+01:05:58.359 again well I should remember every time
+01:06:00.760 and we don't see it in the code here but
+01:06:02.760 every time I get a cach hit and I
+01:06:05.440 actually find user 123 in the cache I
+01:06:08.720 could somehow execute another mcash
+01:06:10.880 function that just touches the user
+01:06:13.000 object so to speak thereby updating his
+01:06:15.279 timestamp to be this moment in time so
+01:06:17.799 that you remember that he was just
+01:06:20.000 selected and hopefully mcash get itself
+01:06:22.640 would do that for us and indeed it does
+01:06:24.279 I don't need to do this manually the
+01:06:25.920 cache software would remember oh you
+01:06:28.279 asked for user 1 two 3 I should move
+01:06:30.279 probably move him back to the front of
+01:06:31.440 the line so that the person at the end
+01:06:32.960 of the line is the first one to get
+01:06:34.240 evicted next time around so it's a
+01:06:37.200 wonderfully useful mechanism and
+01:06:38.680 Facebook is very read heavy or very
+01:06:40.960 right
+01:06:42.319 heavy if you're a
+01:06:47.599 user it's kind of both these days you
+01:06:50.039 know early on it was much more read
+01:06:52.599 heavy than write heavy because there
+01:06:54.119 were no like status updates and you
+01:06:56.119 would just have your profile and that
+01:06:57.559 was about it so these days there's
+01:06:59.079 definitely more rights but I'm going to
+01:07:00.599 guess that reads are still more common
+01:07:03.319 than not right when you log if you're a
+01:07:04.839 Facebook user and you log into your uh
+01:07:07.319 account and you see your newsfeed you
+01:07:09.119 know you might have 10 20 whatever
+01:07:10.720 friends show up in that Newsfeed that's
+01:07:12.799 potentially like 10 or 20 queries of
+01:07:15.240 some sort and yet you're probably not
+01:07:17.760 going to update your status 30 times at
+01:07:20.680 in that same unit of time so odds are
+01:07:22.880 Facebook is still a little more read
+01:07:24.319 heavy which makes cashes all the more
+01:07:26.440 compelling because if your own profile
+01:07:28.520 isn't changing all that often at least
+01:07:31.000 you might get 10 page views 100 page
+01:07:33.160 views by friends or random strangers
+01:07:35.240 before you actually update your status
+01:07:36.760 or your profile again that's an
+01:07:38.400 opportunity for optimization so early on
+01:07:40.440 and this day Facebook uses things like
+01:07:42.359 mcash quite a bit so that they're not
+01:07:44.640 hitting their various databases just to
+01:07:46.799 generate your profile they're instead
+01:07:48.799 just getting the results of some
+01:07:50.799 previous lookup unless it has since
+01:07:53.480 expired
+01:07:55.760 well on to mySQL optimization so that
+01:07:58.119 you can squeeze all the more performance
+01:07:59.760 out of your setup so this table is a
+01:08:01.240 little more overwhelming right now than
+01:08:02.720 it needs to be but recall our discussion
+01:08:04.559 of MySQL storage engine some time ago
+01:08:07.200 and we talked briefly about my Isam and
+01:08:09.960 INB does anyone remember at least one of
+01:08:12.799 the distinguishing characteristics of
+01:08:14.640 those two storage engines and again a
+01:08:16.520 storage engine was just like the
+01:08:17.920 underlying format that was used to store
+01:08:20.120 your database data um I think in
+01:08:24.960 support transaction good so INB which is
+01:08:28.880 the default these days so you haven't
+01:08:30.679 really needed to think about this much
+01:08:32.359 since project one um in ODB supports
+01:08:34.920 transactions whereas my Isam does not my
+01:08:37.600 Isam uses locks which are full table
+01:08:39.880 locks but T does tend to have some other
+01:08:42.479 properties and these this list here is a
+01:08:45.120 very long list of the various
+01:08:47.120 distinctions among these several storage
+01:08:49.238 engines um transactions is one of them
+01:08:52.399 um but there's a few other storage
+01:08:54.279 engines here that I thought I would just
+01:08:55.640 draw our attention to so
+01:08:59.000 one you have a memory engine uh
+01:09:02.960 otherwise known as a heap engine this is
+01:09:05.319 a table that's intentionally only stored
+01:09:07.640 in Ram which means if you lose power
+01:09:09.799 server dies or whatnot the entire
+01:09:11.279 contents of these memory tables will be
+01:09:13.560 lost but still kind of a nice feature if
+01:09:16.880 you yourself want to implement a cache
+01:09:18.839 relatively easily by writing keys and
+01:09:21.319 values into your database into two
+01:09:22.880 columns Maybe you yourself can Implement
+01:09:25.158 some kind of cash to avoid having to
+01:09:27.359 touch maybe much larger tables that you
+01:09:29.880 yourself have so that's an option to you
+01:09:32.319 archive storage engine haven't had to
+01:09:34.799 use this but take a guess as to what it
+01:09:37.880 does besides archiving
+01:09:41.080 something what does this engine do for
+01:09:43.880 you do you
+01:09:52.719 think
+01:09:56.040 and what what was the last sentence the
+01:09:57.760 last part of your
+01:10:02.000 comments oh it doesn't store anything in
+01:10:04.040 cash you have to query it all the time
+01:10:05.800 not quite so the property you're
+01:10:07.880 actually getting and you can kind of see
+01:10:10.640 it here um but there's some footnotes on
+01:10:13.960 the other storage engines is it's
+01:10:15.640 compressed by default so archive tables
+01:10:18.679 are actually slower to query but they're
+01:10:21.480 automatically compressed for you so they
+01:10:23.120 take up much much less space so a common
+01:10:25.679 case uh common use case for archive
+01:10:28.920 tables might be log files where you want
+01:10:31.199 to keep the data around and you want to
+01:10:32.760 write out a whole bunch of key of values
+01:10:35.199 in a row every time someone hits your
+01:10:37.080 web server anytime something buys
+01:10:39.000 someone but suppose you rarely query
+01:10:41.400 that data you're keeping it for
+01:10:42.600 posterity for research purposes for
+01:10:44.400 Diagnostic purposes but you're not going
+01:10:46.159 to do any selects on it any time soon so
+01:10:48.520 it would just be a waste to keep use
+01:10:50.560 more dis space than you need to so
+01:10:52.360 you're willing to sacrifice some future
+01:10:54.360 performance when you do need to query it
+01:10:56.360 for some long-term dis saving so the
+01:10:58.520 archive format allows you to do that NDB
+01:11:01.199 is a network uh storage engine which is
+01:11:03.440 used for clustering so that actually
+01:11:05.600 there is a way of addressing the issue
+01:11:08.040 of single points of failure that we
+01:11:09.719 discussed earlier with shared storage
+01:11:11.440 but we'll see a simpler approach in just
+01:11:13.840 a
+01:11:14.920 moment so in the world of datab bases
+01:11:18.120 like MySQL they typically offer this
+01:11:20.120 replication feature that I mentioned
+01:11:22.000 earlier so replication is all about
+01:11:24.360 making automatic copies of something and
+01:11:26.320 the terminology generally goes as
+01:11:27.920 follows you generally have a master
+01:11:29.520 database which is where you read data
+01:11:32.400 from and write data to but just for good
+01:11:35.400 measure that Master has one or more
+01:11:37.600 slave databases attached to it via
+01:11:39.800 network connection and their purpose in
+01:11:42.040 life is to get a copy of every row
+01:11:45.440 that's in the master database you can
+01:11:47.159 think of it rather simply as anytime a
+01:11:49.239 query is executed on the master that
+01:11:51.320 same query is copied down to one or more
+01:11:53.639 slaves and they do the exact same thing
+01:11:55.600 so that in theory the master and all of
+01:11:58.000 these slaves are identical to one
+01:11:59.960 another so what's the upside now of
+01:12:02.880 having databases one two three and four
+01:12:05.920 all of which are copies of one another
+01:12:07.719 apparently what problems does this solve
+01:12:09.880 for us if
+01:12:11.320 any AEL
+01:12:17.040 datab good so if something if database
+01:12:19.719 one dies because of human error you trip
+01:12:21.520 over the court hard drive dies r Fizzles
+01:12:24.000 out whatever the case may be you have
+01:12:26.080 literally three backups that are
+01:12:28.239 identical so there's no tapes involved
+01:12:30.520 there's no backup server I mean these
+01:12:31.880 are full-fledged databases and in the
+01:12:33.960 simplest case you could just unplug the
+01:12:36.040 master plug in the slave and voila you
+01:12:38.520 now have a new master and you might have
+01:12:40.040 to do a bit of reconfiguration in the
+01:12:42.280 databases to make him to promote him to
+01:12:44.639 master so to speak and then leave
+01:12:46.520 servers three and four as the New Slaves
+01:12:48.840 while you fix server number one but that
+01:12:51.639 would be one approach here so so you
+01:12:53.600 have some redundancy even though you
+01:12:54.920 might have a little bit of downtime at
+01:12:56.159 least you can get back up and running
+01:12:57.480 quickly and indeed you could automate
+01:12:59.320 this process if you notice that the
+01:13:00.639 master is down you could uh take him
+01:13:02.760 offline completely promote the slave and
+01:13:05.159 reconfigure them all just by writing a
+01:13:07.320 script what
+01:13:09.080 else how else could we take advantage of
+01:13:11.520 this
+01:13:20.239 topology let me ask a more leading
+01:13:22.560 question
+01:13:24.000 in the context of Facebook especially
+01:13:26.280 early days how might they in particular
+01:13:30.000 have made good use of this
+01:13:36.800 topology AEL well maybe if you get a lot
+01:13:40.440 of a lot of queries uhhuh you can
+01:13:43.560 Outsource them to different slaves okay
+01:13:45.679 so if you're getting a lot of queries
+01:13:47.199 you could you know maybe you could just
+01:13:48.480 load balance across database servers and
+01:13:51.280 absolutely you could the load balancers
+01:13:52.880 don't have to be used for HTTP alone you
+01:13:54.880 could use it for MySQL traffic but why
+01:13:56.880 do I say Facebook in particular early on
+01:13:59.440 they didn't get that many queries but
+01:14:01.000 this was still a good Paradigm for
+01:14:04.840 them why yeah why is this good
+01:14:15.520 perhaps so back to my hypothesis that
+01:14:18.520 they're more read heavy than write Heavy
+01:14:21.560 How can you
+01:14:24.800 adapt that that reality to this
+01:14:27.880 particular topology effectively or put
+01:14:30.840 another way why is this a good topology
+01:14:33.159 for a website that is very read heavy
+01:14:35.800 and less write heavy
+01:14:44.040 Ben
+01:14:47.400 okay okay good so reading can be
+01:14:49.560 expedited so if we kind of combine Ben
+01:14:51.440 and Axel's proposals here for a read
+01:14:53.719 heavy website like Facebook certainly in
+01:14:55.440 the early days you could just write your
+01:14:57.360 code in such a way that any select
+01:14:58.960 statements go to databases two three or
+01:15:02.199 four and any inserts updates or deletes
+01:15:04.920 have to go apparently to server one
+01:15:08.639 which even though that query then has to
+01:15:10.560 propagate to servers 2 three and four it
+01:15:12.480 is less common and that happens
+01:15:14.280 automatically so the code wise you don't
+01:15:16.320 have to worry about it too much and if
+01:15:18.040 you're suffering a bit of performance
+01:15:19.400 there well you can just throw more
+01:15:20.400 servers at it and have even more read
+01:15:22.000 servers to lighten the load for further
+01:15:23.880 so this approach of having slaves that
+01:15:26.159 can typically be used either for
+01:15:27.639 redundancy so you just have a hot spare
+01:15:30.000 ready to go or so that you can balance
+01:15:33.199 read requests across them is a very nice
+01:15:36.960 solution but of course every time we
+01:15:39.600 solve one problem we've introduced
+01:15:41.080 another or at least we haven't fixed yet
+01:15:42.960 another here what is a fa what is a
+01:15:45.840 fault in this layout
+01:15:49.920 still be
+01:15:52.199 paranoid
+01:15:56.159 kind of talked about it earlier but like
+01:15:58.960 what if one dies right unless this is
+01:16:01.679 there's got to be some blip on the radar
+01:16:04.000 here because we have to like promote a
+01:16:06.000 slave and right so you still have a
+01:16:08.600 single point of failure here at least
+01:16:10.159 for rights we could keep Facebook Alive
+01:16:12.800 by letting people browse profiles and
+01:16:14.719 read profiles but status updates for
+01:16:16.440 instance could be offline for as long as
+01:16:18.159 it takes us to promote a slave to a
+01:16:20.280 Master feels like it'd be nicer or at
+01:16:22.560 least our prob ility would be better of
+01:16:24.159 up time if we instead had not just a
+01:16:26.639 single Master but again let's just throw
+01:16:28.800 Hardware at the problem so another
+01:16:30.199 common Paradigm is actually to have a
+01:16:32.199 master master set up whereby as the
+01:16:35.600 labels imply and as the arrows suggest
+01:16:38.520 this time you could write to either
+01:16:40.120 server one or two and if you happen to
+01:16:42.920 write to server one that query gets
+01:16:44.960 replicated on server two and vice versa
+01:16:48.400 so now you could keep it simple you
+01:16:50.159 could always write to one but then the
+01:16:52.800 quer Theory goes to uh number two
+01:16:55.320 automatically or you could write to
+01:16:57.080 either thereby load balancing across the
+01:16:58.880 two and they'll propagate between each
+01:17:01.520 other but in this case here if you've
+01:17:04.120 laid out your network connections
+01:17:06.040 properly either one or two can go down
+01:17:08.679 and you still have a master that you
+01:17:10.679 could read from and you could even
+01:17:11.920 implement this in code recall very
+01:17:13.800 simply we had the MySQL connect function
+01:17:15.760 weeks ago or even the PDO Constructor
+01:17:18.280 function which tries to connect to a
+01:17:19.960 database you could implement this in PHP
+01:17:22.040 code if MySQL connect fails when
+01:17:24.560 connecting to server one then just try
+01:17:26.560 server two so you yourself could build
+01:17:28.760 in some redundancy so that now we could
+01:17:30.520 lose server one or two and not have to
+01:17:32.920 intervene as humans just yet because we
+01:17:34.719 at least still have a second master that
+01:17:36.840 we can continue writing to even though
+01:17:39.480 server one is Now offline for some
+01:17:41.679 amount of
+01:17:42.840 time all right but we still have to
+01:17:44.880 Route traffic there so in pursuit of
+01:17:47.480 this idea of load balancing here's a
+01:17:49.159 more complex picture that starts to
+01:17:51.239 unite some of our web ideas and some of
+01:17:53.239 our database ideas so at the top there
+01:17:55.320 we have some kind of network we have a
+01:17:57.360 load balancer in between and then we
+01:17:59.320 have this frontend tier so web servers
+01:18:01.840 are typically called a tier a service
+01:18:04.199 tier um this is a multi-tiered
+01:18:06.199 architecture would be the jargon here
+01:18:08.480 and those web servers now apparently are
+01:18:10.760 routing their requests through what in
+01:18:13.400 order to reach some MySQL slaves for
+01:18:19.840 reads who's the man in the middle here
+01:18:22.120 yeah AEL uh for reads it would be the
+01:18:25.520 load balancer okay so for reads yeah we
+01:18:28.000 have a second load balancer depicted
+01:18:30.360 here frankly in reality they could be
+01:18:32.360 one and the same they could be the same
+01:18:33.800 device but just listening for different
+01:18:35.520 types of connections but for now they're
+01:18:37.360 drawn more simply as separate now we
+01:18:39.400 have one MySQL master so we also have
+01:18:41.719 wires or arrows pointing from the web
+01:18:43.800 servers to the master and the master
+01:18:45.760 meanwhile has some kind of connection to
+01:18:47.280 the slaves so not bad no frankly this is
+01:18:50.560 starting to hurt my brain because now
+01:18:52.320 what was a very very simple class where
+01:18:54.120 you have a nice uh self-contained
+01:18:56.239 Appliance on your machine on your laptop
+01:18:58.040 does everything web database caching
+01:19:00.639 anything you wanted to do my God look at
+01:19:02.719 all the things we have to wire up now
+01:19:04.199 and it's still not perfect what could
+01:19:05.920 die here where what are our single
+01:19:07.360 points of
+01:19:08.400 failure Jack oh Isaac
+01:19:13.280 sure my master okay so the MySQL Master
+01:19:16.920 we haven't really solved that problem so
+01:19:18.960 kind of be nice to steal part of the
+01:19:20.440 previous picture and maybe uh it into
+01:19:23.440 here
+01:19:25.120 Jack same thing Exel load load balancers
+01:19:29.800 right so single point of failure is very
+01:19:32.360 well defined like single point of
+01:19:34.080 failure just look for any um any
+01:19:37.920 bottlenecks here whereby things point in
+01:19:40.400 and then go out load balancers is one
+01:19:42.600 here load balancers one there so it
+01:19:44.679 turns out with load balancers for your
+01:19:46.440 $100,000 you can get two of them
+01:19:48.520 typically in the package and what they
+01:19:50.360 tend to do is operate also in what's
+01:19:52.400 called um similar in spirit to master
+01:19:55.040 master mode but in the context of load
+01:19:56.840 balancers it's typically called active
+01:19:58.920 active as opposed to active passive and
+01:20:01.520 the idea here is with active active you
+01:20:04.280 have a pair of load balancers that are
+01:20:06.159 constantly listening for connections
+01:20:08.560 either one of which can receive uh
+01:20:11.719 packets from the outside world and then
+01:20:13.760 relay them to backend servers and what
+01:20:16.920 they typically do is they send
+01:20:18.159 heartbeats from left to right and right
+01:20:19.880 to left so that if this guy ever stops
+01:20:22.840 hearing a heartbeat from this guy so to
+01:20:24.480 speak and a heartbeat is just like a
+01:20:25.760 packet that gets sent every second or
+01:20:27.520 something like that if this guy stops
+01:20:30.040 hearing a heartbeat from this guy he
+01:20:31.960 automatically assumes that this guy must
+01:20:33.719 have gone offline so he's completely in
+01:20:35.760 charge now and he continues to send
+01:20:38.040 traffic uh from the outside world in or
+01:20:41.440 if you instead have active passive mode
+01:20:43.560 if this is the active guy at the moment
+01:20:46.080 rather if this is the active guy at the
+01:20:47.719 moment and he dies this guy similarly
+01:20:50.440 detects oo no more heartbeat and what
+01:20:52.320 the passive guy will do is promote
+01:20:53.960 himself to active which essentially just
+01:20:55.920 means he takes over the other guy's IP
+01:20:58.080 address so that all traffic now comes to
+01:21:00.400 him so in short we definitely need
+01:21:02.840 another load balancer in the picture how
+01:21:04.719 it's implemented is um is uh not as
+01:21:08.320 important to us right now but having a
+01:21:10.840 single load balancer is probably a bad
+01:21:12.600 thing right and this is the tragedy you
+01:21:14.560 can throw money at you can throw a lot
+01:21:16.239 of brainpower at various tiers here but
+01:21:18.520 if you have a lot of web servers a lot
+01:21:20.239 of MySQL servers but you have one look
+01:21:22.920 balancer just cuz it was really
+01:21:24.159 expensive or you didn't know how to
+01:21:25.280 configure it properly like the rest of
+01:21:27.600 it is pretty much for not because you
+01:21:29.880 still have things things that can die
+01:21:32.440 and take down your entire website so
+01:21:35.159 let's make this more complex still so
+01:21:37.199 let's now introduce two load balancers
+01:21:40.480 and let's actually introduce an idea of
+01:21:42.560 partitioning and this was actually
+01:21:44.000 something that Facebook coincidentally
+01:21:45.600 did make good use of early on back in
+01:21:47.800 the day there was harvard. harvard. thee
+01:21:50.719 face.com there was mit. the facebook.com
+01:21:54.000 and the earliest partitioning that they
+01:21:55.520 used was to essentially have a different
+01:21:58.000 server as best Outsiders could tell for
+01:22:00.719 each school so they literally just like
+01:22:02.440 copied the database copied the files
+01:22:04.040 over to another server and then voila
+01:22:06.760 thus was born MIT mit's copy of Facebook
+01:22:10.320 but this is actually even though this
+01:22:12.360 would get kind of messy for 800 million
+01:22:13.920 users and thousands and thousands of
+01:22:15.800 universities and uh networks it's pretty
+01:22:18.880 clean early on because it's just
+01:22:21.280 leverages this idea of part partitioning
+01:22:23.320 right it's kind of we didn't have a
+01:22:24.920 Facebook didn't have a big enough server
+01:22:26.400 to handle Harvard and MIT so why not
+01:22:28.920 just get two and say Harvard users go
+01:22:30.960 here MIT users go here and now we've
+01:22:33.400 kind of avoided that problem now
+01:22:35.199 unfortunately when bu comes on we need a
+01:22:37.080 third server but at least we can scale
+01:22:39.320 horizontally now there is a catch with
+01:22:41.360 partitioning as soon as you wanted to be
+01:22:43.159 able to poke someone at MIT or vice
+01:22:45.280 versa you had to somehow cross that
+01:22:47.520 Harvard MIT boundary at which point it's
+01:22:50.199 kind of a bad thing that they're all in
+01:22:51.719 separate databases so early on there
+01:22:53.360 were some features that you could only
+01:22:54.679 do within your own network um not until
+01:22:57.400 there was more shared State could you
+01:22:59.000 send messages and the like so
+01:23:01.320 partitioning though could be used even
+01:23:02.760 more simply suppose that you just had a
+01:23:05.040 whole bunch of users well you need to
+01:23:07.960 scale your architecture horizontally why
+01:23:10.239 don't I just put users whose last name
+01:23:11.880 start with a to M on half of my servers
+01:23:14.520 and then n through Z on the others right
+01:23:17.400 and when they log in I just send them to
+01:23:18.960 one or the other server based on that so
+01:23:20.920 in general partitioning is not a bad
+01:23:23.000 idea it's very common in databases
+01:23:26.239 because you can still have redundancy a
+01:23:27.719 whole bunch of slaves in this case here
+01:23:29.400 whole bunch of slaves over here but you
+01:23:31.280 can balance load based on some highlevel
+01:23:33.679 user information not based on load not
+01:23:35.880 round robin you can actually take into
+01:23:38.000 account what someone's name is and then
+01:23:39.960 send them to this particular server so
+01:23:42.520 partitioning is a very common Paradigm
+01:23:45.040 and then lastly just to slap a word on
+01:23:47.480 It High availability refers to what we
+01:23:50.199 described in the context of load
+01:23:51.560 balancers but it can apply to databases
+01:23:53.840 as well whereby High availability or ha
+01:23:56.880 is the buzz word simply refers to some
+01:23:59.159 kind of relationship between a pair or
+01:24:01.000 more of servers that are somehow
+01:24:03.719 checking each other's heartbeats so that
+01:24:05.639 if one of them dies the other takes on
+01:24:07.679 the entire burden of the uh of the
+01:24:10.840 service that's being provided whether a
+01:24:12.440 database or whether a load
+01:24:16.159 balancer so even though we finally got
+01:24:19.000 the iPad working it's a little small to
+01:24:20.719 draw on so what I wanted to do
+01:24:23.320 as our final example here is let me
+01:24:28.080 raise the screen
+01:24:31.040 here however one of these buttons will
+01:24:33.960 do it
+01:24:37.880 uh all right we're going to old school
+01:24:40.000 now our first and last piece of chalk in
+01:24:42.280 the
+01:24:43.040 class
+01:24:44.880 um let's
+01:24:49.119 see uh start with the middle one
+01:24:52.980 [Music]
+01:24:54.320 all right let's build ourselves a
+01:24:55.920 network here so we have a need for uh
+01:25:00.360 one or more web servers one or more
+01:25:02.440 databases maybe some load balancers but
+01:25:04.719 we're also going to try to tie together
+01:25:06.119 last week's conversation about security
+01:25:08.080 so we'll have to think about firewalling
+01:25:09.960 things out now so in very simple form we
+01:25:13.520 have here a web server which I'll draw
+01:25:17.480 is www all right so that's our web
+01:25:20.080 server and now my website's doing so
+01:25:21.920 well that I need a second web server so
+01:25:23.960 I'm going to draw it like this and now
+01:25:26.760 we need to revisit the issue of
+01:25:28.639 balancing load so what felt like one of
+01:25:31.480 our best options here how do I still
+01:25:35.440 have the internet which I'll draw as a
+01:25:38.800 cloud
+01:25:39.960 here connected to both of these servers
+01:25:42.679 somehow but I want the property of
+01:25:45.000 sticky sessions so what are my options
+01:25:47.679 or what was my best
+01:25:51.280 option
+01:25:53.000 how do I Implement sticky
+01:25:56.480 sessions AEL use load balanc keep all
+01:26:00.719 the sessions in one place okay good so
+01:26:02.800 use a load balancer and store all the
+01:26:04.400 sessions in one place and that's not
+01:26:07.159 okay so we can actually do one but not
+01:26:09.440 necessarily both of those let me
+01:26:11.360 interpose now the thing we started
+01:26:13.159 calling a black box so this is some kind
+01:26:15.679 of load balancer now I still have my
+01:26:17.800 backend servers and here's another one
+01:26:21.199 here okay and now this is connected here
+01:26:24.760 but I still want sticky sessions but you
+01:26:26.960 know what shared states that sounded
+01:26:29.239 expensive fiber channel ice scy sounded
+01:26:31.239 complicated there's a simpler way how do
+01:26:33.320 I ensure that I get sticky sessions
+01:26:34.960 using only a load balancer and no shared
+01:26:37.119 state
+01:26:44.080 yet how can I ensure that when Alice
+01:26:47.600 comes in and she's sent to This Server
+01:26:49.840 the first time that the next time she
+01:26:51.520 comes in she sent to the same
+01:26:59.880 oneel okay good so why don't we have the
+01:27:02.280 load balancer listen at the HTTP level
+01:27:05.719 and when the response comes back from
+01:27:07.800 the first web server let's give them
+01:27:09.239 numbers so let's call this one and this
+01:27:11.440 guy two the load balancer can insert
+01:27:13.639 some kind of cookie that allows it to
+01:27:16.360 remember that this user belongs on
+01:27:19.080 server one and how it does that I don't
+01:27:20.679 know it's a big random number and it's
+01:27:21.920 got a table like um PHP does for its
+01:27:25.040 sessions and figures out which server to
+01:27:27.320 send her to in this case all right so
+01:27:29.840 now I have a database the easiest way I
+01:27:31.679 know how to set up a database is to put
+01:27:33.719 it on the web server itself so much like
+01:27:35.960 the cs50 appliance you have a database
+01:27:37.600 in the same box as a web server if I now
+01:27:41.040 have a database here and here on the
+01:27:43.960 same boxes as our web servers what's the
+01:27:47.320 most obvious problem that now
+01:27:50.199 arises yeah Alice shopping cart is oh
+01:27:54.600 well if she does something to her
+01:27:56.320 profile or whatever it's just going to
+01:27:58.119 be on server one and not on server two
+01:28:00.719 since she just visited server one
+01:28:02.880 exactly so if Alice just happens to end
+01:28:04.560 up on server one and she updates her
+01:28:06.199 profile or credit card information or
+01:28:07.679 something persistent not the shopping
+01:28:09.239 cart thing because that involves the
+01:28:10.560 session but she does something
+01:28:11.920 persistent it's going to persist on this
+01:28:13.920 database and that's fine because sticky
+01:28:16.080 sessions are solving all my problems now
+01:28:17.960 but she comes back in a week or she logs
+01:28:20.119 in from a different computer cookie
+01:28:22.080 expires whatever and she ends up here
+01:28:24.679 what happened to my credit card
+01:28:25.840 information what happened to my profile
+01:28:27.400 I now have no profile because I'm on a
+01:28:29.520 different database so clearly this is
+01:28:31.840 not going to fly unless we partition our
+01:28:35.440 users and have the load balance or
+01:28:37.440 actually take into account who is this
+01:28:39.400 user and then send the user based on
+01:28:41.480 Alice's last name always to the same
+01:28:43.639 server so that could be one approach but
+01:28:45.639 for now let's instead factor out the
+01:28:47.920 database and say that it's not on the
+01:28:50.600 web servers it's separate and it's it's
+01:28:52.119 got some kind of internet connection
+01:28:53.520 here of course we've solved one problem
+01:28:56.000 but introduced a new one which is
+01:28:59.119 what
+01:29:01.600 ISAC single point of failure yeah so
+01:29:05.080 single point of failure again so how can
+01:29:07.320 we mitigate this well we can do a couple
+01:29:09.639 of things we can attach slave databases
+01:29:12.800 off of this and that's kind of nice but
+01:29:15.199 it then involves somehow promoting a
+01:29:17.080 slave to a Master in the event one dies
+01:29:19.040 so maybe the cleanest approach would be
+01:29:21.159 something like
+01:29:22.480 two Master
+01:29:24.159 databases so we'll call this DB1 this
+01:29:27.440 will be db2 and now how do I want to do
+01:29:30.440 this connect these like
+01:29:35.480 this Isaac you shook your
+01:29:37.880 head well you could connect the two
+01:29:40.840 databases to each other okay so we
+01:29:42.960 should probably do this for master
+01:29:44.320 master replication so that's good but
+01:29:47.280 what about these lines good
+01:29:50.920 bad
+01:29:53.440 answer's
+01:29:54.440 bad why bad Jack well you can connect
+01:29:57.880 each one to both of the right so the
+01:30:01.600 problem we just identified was database
+01:30:03.480 on same server as web server bad because
+01:30:05.520 then it's talking only to it and if
+01:30:07.520 Alice ends up on the other server she
+01:30:08.960 has no data that you're expecting well
+01:30:10.960 functionally this is equivalent I've
+01:30:12.239 just drawn a line but they're still only
+01:30:13.840 connected to each other and if the tri
+01:30:16.159 traffic should probably not go like that
+01:30:18.320 so we at least need to have some kind of
+01:30:19.840 cross connect so okay so I can do
+01:30:23.080 this but now what do I do so now my load
+01:30:27.320 balancing has to be done in code if
+01:30:29.320 those are the only uh components in my
+01:30:32.080 system right now the line suggests that
+01:30:33.880 dubdub du1 has a network connection to
+01:30:35.800 DB1 and db2 but that means now I have to
+01:30:38.679 do something like an if condition only
+01:30:40.480 in my PHP code to say if this database
+01:30:42.679 is up right here else if this database
+01:30:45.159 is up right there and that's not bad but
+01:30:47.119 now your developers have to know
+01:30:48.520 something about the topology if you ever
+01:30:50.440 introduce a third master or something
+01:30:52.480 like that although my SQL wouldn't play
+01:30:54.679 nicely with that now you have to change
+01:30:56.199 your code this is not a nice layer of
+01:30:58.320 abstraction so how else could we solve
+01:31:00.400 this
+01:31:02.480 Axel I don't like the idea of connecting
+01:31:04.840 each of my web servers to the database
+01:31:07.040 because frankly you know what this is
+01:31:08.719 going to get really ugly if it starts
+01:31:10.520 looking like this right very quickly
+01:31:13.000 this degrades into a mess yeah get
+01:31:15.639 another machine load Balan will okay
+01:31:18.360 good all of that so connect your um
+01:31:22.400 your dub du dub servers to below
+01:31:24.280 balancer and then let it handle requests
+01:31:26.840 and then you can Implement all kinds of
+01:31:28.639 of features like say um they are both
+01:31:32.600 Masters right they have the same data
+01:31:34.800 but what if only users with u last name
+01:31:37.320 that starts with end logs in well you're
+01:31:39.040 going to have a load on one particular
+01:31:41.440 server but then the load balancer can
+01:31:43.159 take all those features we talked about
+01:31:44.880 good CPU cycles and all that and
+01:31:47.159 actually distribute uh my SQL queries
+01:31:49.800 across databas okay good so we insert a
+01:31:52.480 load balancer here which is connected to
+01:31:54.280 both the dub machines and also the
+01:31:55.960 database servers and then he can be
+01:31:58.159 responsible for load balancing across
+01:31:59.719 the two masters um it's actually harder
+01:32:02.320 for the database to do any kind of
+01:32:03.880 intelligence load balancing based on
+01:32:05.840 last names at this point since the MySQL
+01:32:08.480 traffic is going to operate with binary
+01:32:10.080 messages not with HTTP style textual
+01:32:13.080 messages um load balancer up here can
+01:32:15.520 look at HTP headers and make Intelligent
+01:32:17.679 Decisions it's harder and maybe not
+01:32:19.520 impossible but it wouldn't be very
+01:32:20.840 common to do load balancing based on
+01:32:23.119 application layer intelligence here you
+01:32:25.400 would probably push that to the PHP code
+01:32:27.960 again in that case but this isn't bad
+01:32:30.040 but Isaac doesn't like this picture now
+01:32:32.239 because of what it still fails at one
+01:32:34.920 point yeah so we still have the single
+01:32:36.679 point of failure so you just cost me
+01:32:38.600 even more money or more complexity even
+01:32:41.159 if I'm using free software this just
+01:32:42.760 takes more time now so now we have load
+01:32:45.119 balancer one load balancer two I need to
+01:32:49.119 do something like
+01:32:50.639 this
+01:32:53.159 um and even though this looks a little
+01:32:54.520 ridiculous um oh actually it's a little
+01:32:56.600 elegant that's pretty sexy so you would
+01:32:59.400 do this with switches or some kind of
+01:33:01.600 ethernet cables all going into some
+01:33:03.480 Central source so suppose instead we
+01:33:06.239 actually did that if you've ever plugged
+01:33:07.520 in a computer into a network Jack which
+01:33:09.119 most of you probably have even if you
+01:33:10.679 have a laptop you don't connect these
+01:33:12.600 computers all to themselves you instead
+01:33:14.440 connect them to like a big switch that
+01:33:16.280 has lots of ethernet ports that you can
+01:33:18.040 plug into but now Isaac what what do you
+01:33:20.760 not like about this idea if I'm plugging
+01:33:22.760 everything into a
+01:33:24.159 switch still fails yeah so welcome to
+01:33:27.600 the world of like Network redundancy so
+01:33:30.600 really the right way to do this is to
+01:33:32.159 have two switches so almost every one of
+01:33:34.440 your servers database and web alike as
+01:33:36.760 well as your load balancers would
+01:33:38.080 typically have at least two ethernet
+01:33:40.080 Jacks in them and one cable would go to
+01:33:42.199 one switch another cable would go to the
+01:33:43.880 other switch you have to be super
+01:33:45.000 careful not to create Loops of some sort
+01:33:47.880 so switches have to be somewhat
+01:33:49.199 intelligent typically so that you don't
+01:33:50.920 create this crazy mess where traffic is
+01:33:52.800 just bouncing and bouncing around in
+01:33:54.080 your internal Network and nothing's
+01:33:55.400 getting in or out so there's an uh
+01:33:58.040 there's some care that has to be taken
+01:33:59.840 but in general this is really the theme
+01:34:02.080 in ensuring that you have not only
+01:34:03.560 scalability but redundancy and higher
+01:34:06.159 probabilities of uptime and resilience
+01:34:07.920 against failure you really do start
+01:34:09.920 cross-connecting many different things
+01:34:12.239 but let's push harder Isaac what suppose
+01:34:14.159 I fix the switch issue suppose I also
+01:34:16.560 make this two load balancers and fix
+01:34:18.360 that
+01:34:19.639 issue what's something else could fail
+01:34:32.119 now can't do this on an iPad very well
+01:34:35.639 um so this is your data center here's
+01:34:38.280 the door to your data
+01:34:39.960 center Jack the building burns
+01:34:44.000 down that's good more extreme than I had
+01:34:46.239 in mind I was thinking the power goes
+01:34:47.600 out but that works too um so the
+01:34:49.760 building itself burns down or goes
+01:34:52.040 offline you have some kind of network
+01:34:54.040 disconnect between you and your ISP the
+01:34:55.840 whole building or um the power indeed
+01:34:58.520 does go out and this has happened in
+01:35:00.199 fact one of the things that happens
+01:35:01.840 every time Amazon goes out is the whole
+01:35:03.880 world starts to think that clouds cloud
+01:35:06.000 computing so to speak is a a bad thing
+01:35:09.360 because oh my god look you can't keep
+01:35:10.719 the cloud up but the tragedy here is in
+01:35:12.880 this perception that cloud computing
+01:35:14.360 really just refers to Outsourcing of
+01:35:16.480 services and sharing resources like
+01:35:18.480 power and networking and and security
+01:35:20.520 and so forth across multiple customers
+01:35:23.239 so Amazon Services ec2 elastic compute
+01:35:25.800 cloud is kind of this picture here
+01:35:27.880 whereby you don't own the servers but
+01:35:29.840 you do rent space on them because they
+01:35:31.199 give you vpss that happen to be housed
+01:35:33.000 inside of this building Amazon offers
+01:35:35.000 things called availability zones whereby
+01:35:37.119 this might be an availability Zone
+01:35:38.760 called us East one so this is a building
+01:35:40.679 in Virginia in that particular case and
+01:35:43.000 what they offer though is Us East 2 and
+01:35:45.719 three and four they call them A and B
+01:35:47.920 and C and D and what that simply means
+01:35:50.520 in theory is that there's another
+01:35:52.280 building like this drawn over there that
+01:35:54.719 does not share the same power source
+01:35:56.639 does not share the same networking
+01:35:58.520 cables and so even if something goes
+01:36:00.760 wrong in one building in theory the
+01:36:02.800 other shouldn't be affected however
+01:36:04.480 Amazon has suffered outages in multiple
+01:36:06.520 availability zones multiple data centers
+01:36:09.280 so in addition to having servers in
+01:36:10.719 Virginia guess where else they have
+01:36:15.480 servers anywhere else okay anywhere else
+01:36:17.760 yeah that's actually a pretty hard
+01:36:18.679 question the world's a big place so the
+01:36:20.159 west coast and in Asia and in South
+01:36:22.280 America and in Europe as well they have
+01:36:24.440 different regions as they call them
+01:36:26.159 inside of which are different data
+01:36:27.560 centers or availability zones but this
+01:36:29.679 just means that you can really drive
+01:36:31.280 yourself crazy thinking through all the
+01:36:33.119 possible failure scenarios because even
+01:36:34.760 though Jack's building burning down is a
+01:36:37.080 little extreme things like that do
+01:36:39.440 happen right if you have a massive storm
+01:36:41.280 like a tornado or hurricane that just
+01:36:43.280 knocks out power absolutely could a
+01:36:45.320 whole building goes down go down so what
+01:36:47.400 do you do in that case well we have to
+01:36:49.280 have a second data center availability
+01:36:51.480 zone I'll draw it much smaller this time
+01:36:53.199 even though it might be this physically
+01:36:54.560 the same so here's another one suppose
+01:36:56.679 that inside of this building is exactly
+01:36:58.480 that same topology so now really what we
+01:37:01.280 have is the internet outside these boxes
+01:37:04.560 connecting to both buildings so so
+01:37:08.239 internet is no longer inside the
+01:37:10.080 building so once you have two data
+01:37:12.880 centers how do you now distribute your
+01:37:15.480 load across to Data Centers Axel well
+01:37:18.520 then you can use the DNS trause yeah so
+01:37:21.719 we we didn't really spend much time on
+01:37:23.400 it but recall that you can do load
+01:37:24.600 balancing at the DNS level and this is
+01:37:26.320 indeed how you can do uh geography based
+01:37:29.320 geoloc geography based load balancing
+01:37:32.560 whereby now when someone on the internet
+01:37:34.440 requests the IP address of something.com
+01:37:37.320 they might get the IP address really of
+01:37:40.080 this building or more specifically of
+01:37:41.960 the load balancer in this building or
+01:37:44.159 they might get the IP address of the
+01:37:45.400 load balancer in this building right
+01:37:47.719 when we did the NS lookup on Google we
+01:37:49.639 got a whole bunch of results that's not
+01:37:51.440 because they have one building with lots
+01:37:53.080 of load balancers inside of it that's
+01:37:54.679 because they probably have lots of
+01:37:56.320 separate buildings or data centers
+01:37:58.520 different countries even that themselves
+01:38:00.719 have different entry points different IP
+01:38:02.639 addresses so you have Global load
+01:38:05.040 balancing as it's typically called then
+01:38:06.800 the request comes into a building and
+01:38:08.480 you still have the issue of somehow
+01:38:09.840 making sure that subsequent traffic gets
+01:38:11.960 to the same place because odds are
+01:38:13.520 Google is not sharing your session
+01:38:14.880 across entirely entirely different
+01:38:17.199 continents even though they could be but
+01:38:19.280 that would probably be expensive or slow
+01:38:21.320 do so odds are you're going to stay in
+01:38:22.960 that building for some amount of time
+01:38:24.880 but again these ideas we've been talking
+01:38:26.639 about just get magnified the bigger and
+01:38:28.520 bigger you start to think and even then
+01:38:30.639 you have potential downtime because if a
+01:38:32.639 whole building goes offline and your
+01:38:34.880 browser or your computer happens to have
+01:38:36.880 cashed the IP address of that building
+01:38:40.239 that data center could take some minutes
+01:38:42.280 or some hours for your TTL to expire at
+01:38:46.639 which point you get rerouted to
+01:38:48.560 something else not too long ago just a
+01:38:50.320 few weeks I think or was offline for
+01:38:52.119 several hours one night cuz they use
+01:38:53.639 Amazon um a bunch of other popular
+01:38:55.840 websites too who use Amazon Services
+01:38:58.040 were down alt together because they were
+01:39:00.960 in a building or a set of buildings that
+01:39:02.920 suffered this kind of downtime and it's
+01:39:05.280 hard like if you are having the
+01:39:07.239 fortunate problem of way too many users
+01:39:09.280 and lots of Revenue um it gets harder
+01:39:11.280 and harder to actually scale things out
+01:39:13.360 globally so typically people do what
+01:39:15.000 they can but as Isaac has gotten very
+01:39:16.920 good at pointing out you can at least
+01:39:18.599 avoid as best as possible these kinds of
+01:39:20.599 single point points of
+01:39:23.800 failure
+01:39:25.440 questions so a word on security then
+01:39:27.719 let's focus only on this picture not so
+01:39:29.199 much on the buildings what kind of
+01:39:30.880 traffic now needs to be allowed in and
+01:39:33.440 out of the building so let me go ahead
+01:39:35.719 and just give myself some internet here
+01:39:38.480 connecting to the load balancer somehow
+01:39:41.320 what type of internet traffic should be
+01:39:43.880 coming from the outside world in if I'm
+01:39:46.119 hosting a website with a lamp based
+01:39:48.840 website yeah well you would want to fire
+01:39:51.320 that allows only for 80 connections okay
+01:39:54.199 good so I want TCP recall um which is
+01:39:57.560 one of the transport protocols 80 on the
+01:40:00.119 way in that's good but you just
+01:40:02.400 compromised my ability to have certain
+01:40:05.040 security why you're now blocking a very
+01:40:08.159 useful type of traffic oh yeah ENC good
+01:40:10.840 so we also want 443 which is the default
+01:40:14.199 Port that's used for SSL for https based
+01:40:17.760 URLs so that's good this means now that
+01:40:19.880 the only traffic allowed into my data
+01:40:21.679 center is TCP 80 and 443 now those
+01:40:24.280 familiar with SSH you've also just
+01:40:26.040 locked yourself out of your data center
+01:40:27.480 because you cannot now SSH into your
+01:40:29.119 data center so you might want to allow
+01:40:30.679 something like Port 22 for SSH or you
+01:40:34.000 might want to have an ssl-based VPN so
+01:40:36.239 that you can connect somehow to your
+01:40:37.719 data center remotely and again it
+01:40:39.320 doesn't have to be a data center this
+01:40:40.440 can just be some web hosting comp or
+01:40:42.440 some VPS hosting company that you're
+01:40:44.159 using and okay so we might need one or
+01:40:47.040 more other ports for our VPN but for now
+01:40:48.840 that's pretty good how about the load
+01:40:50.599 balance bancers what kind of traffic
+01:40:52.400 needs to go from the load balancer to my
+01:40:54.920 web
+01:41:00.119 servers Axel well it's really a mess to
+01:41:03.639 keep it encrypted because once it's
+01:41:05.400 inside the data center nobody else is
+01:41:07.360 going to listen than the people inside
+01:41:09.480 the so you would want to drop the
+01:41:11.719 encryption and do 80 good and that's
+01:41:14.239 actually very common to offload your SSL
+01:41:17.679 to the load balancer or some special
+01:41:19.800 device and then keep everything anything
+01:41:21.080 else unencrypted because if you control
+01:41:23.520 this it's at least safer not 100%
+01:41:25.480 because if someone compromises this now
+01:41:27.000 they're going to see your traffic
+01:41:28.199 unencrypted but if you're okay with that
+01:41:30.440 doing the SSL termination here so
+01:41:33.000 everything's encrypted from the internet
+01:41:34.880 down to here but then everything else
+01:41:36.719 goes over normal unencrypted HTTP the
+01:41:39.679 upside of that is remember the whole
+01:41:41.000 certificate thing you don't need to put
+01:41:42.599 your SSL certificate on all of your web
+01:41:44.480 servers you can just put it in the load
+01:41:46.320 balancer or the load balancers you can
+01:41:48.599 get expensive load balancers to handle
+01:41:50.320 the cryptog graphy and the the
+01:41:51.679 computational cost thereof and you can
+01:41:53.360 get cheaper web servers because they
+01:41:54.679 don't need to worry as much about that
+01:41:56.040 kind of overhead so that's one option so
+01:41:58.199 CCP 80 here and here how about the
+01:42:00.840 traffic between the web server and the
+01:42:03.960 databases perhaps through these load
+01:42:07.199 balancers this is a more of a trivia
+01:42:10.280 question but what kind of what kind of
+01:42:12.239 traffic is it even if you don't know the
+01:42:13.560 port number
+01:42:15.760 yeah it's
+01:42:18.040 query yeah uh query ex or more specific
+01:42:20.920 it's the SQL queries like select and
+01:42:22.719 insert and delete and so forth so this
+01:42:26.199 is generally TCP
+01:42:29.480 336 which is the port number that my SQL
+01:42:33.159 uses by default so what does this mean
+01:42:35.520 um if you do have firewalling
+01:42:37.679 capabilities and we haven't drawn any
+01:42:39.320 firewalls per se so we do need to insert
+01:42:41.440 some Hardware into this picture that
+01:42:43.679 would allow us to actually make these
+01:42:45.400 kinds of configuration changes but if we
+01:42:47.080 assume we have that ability in large
+01:42:48.960 part because all of these things are
+01:42:50.400 plugged in in as we said to some kind of
+01:42:51.960 switch well the switch could be a
+01:42:53.520 firewall itself and we could make these
+01:42:55.119 configuration changes we can further
+01:42:57.400 lock things down why I mean everything
+01:43:00.760 just works if I don't firewall
+01:43:02.800 things why would I want to bother
+01:43:05.119 tightening things so that only 8 and 443
+01:43:07.560 are allowed here and 3306 is allowed
+01:43:10.159 here and in fact notice there's no line
+01:43:12.920 between these
+01:43:14.760 guys well it would be really stupid to
+01:43:17.480 keep for example 3306 open in the
+01:43:20.920 because then people they might not be
+01:43:22.840 able to because of other security
+01:43:24.480 measures but in theory they they are
+01:43:26.560 allowed by the firewall to quer your
+01:43:29.040 database and do
+01:43:30.679 SQL commands good exactly there's just
+01:43:33.080 no need for people to be able to
+01:43:35.119 potentially even execute SQL querries
+01:43:37.239 coming in or make MySQL connections and
+01:43:39.520 even if you're not even listening for
+01:43:40.760 MySQL connections it again is sort of
+01:43:42.760 the principle of the thing you should
+01:43:44.360 really have the uh the principle of
+01:43:47.000 least privilege whereby you only open
+01:43:49.520 those doors that that people actually
+01:43:51.560 have to go through otherwise you're just
+01:43:53.520 inviting unexpected Behavior because you
+01:43:56.040 left the door a jar so to speak you left
+01:43:57.760 the port open and it's not clear whether
+01:44:00.400 someone might in fact take advantage of
+01:44:02.040 that case in point if somehow you screw
+01:44:04.040 up or Apache screws up or PHP screws up
+01:44:06.880 and this server is compromised it'd be
+01:44:09.159 kind of nice if the only thing this
+01:44:11.040 server can do is talk via MySQL to this
+01:44:14.159 server and cannot for instance suddenly
+01:44:16.480 SSH to this server or poke around or
+01:44:19.280 execute any commands on your Network
+01:44:21.639 other than MySQL so at least if the bad
+01:44:24.080 guy takes this machine over he really
+01:44:25.960 can't leave this uh rectangle here that
+01:44:30.159 I've drawn so again beyond the scope of
+01:44:32.520 things we've done in the class and even
+01:44:34.679 though the appliance itself actually
+01:44:36.159 does have a firewall that allows certain
+01:44:37.920 ports in and out um all of the ones you
+01:44:40.000 need we haven't had to fine-tune it um
+01:44:42.159 for any of the projects realize that you
+01:44:44.280 that even on something like a Linux
+01:44:46.320 based operating system so in short as
+01:44:48.880 soon as you have the happy problem of
+01:44:50.199 having way too many users for your own
+01:44:52.560 good lots of new problems arise even
+01:44:54.719 though thus far we focused pretty much
+01:44:56.599 entirely on the software side of things
+01:44:58.719 so that is it for computer science s75
+01:45:01.280 I'll Stick Around for questions
+01:45:02.280 oneon-one um we still have a final
+01:45:04.159 section tonight um for those of you who
+01:45:06.119 would like to dive into some related
+01:45:08.239 topics um otherwise realize that the
+01:45:10.280 final project two um is its deadline is
+01:45:14.119 coming up you should have gotten
+01:45:15.040 feedback by from your TFS about project
+01:45:17.199 one if not just drop him or her a note
+01:45:19.480 um or me otherwise it's been a pleasure
+01:45:21.119 having one in the class we will see you
+01:45:23.040 online after tonight oh that's
+01:45:28.719 okay thanks I wasn't trying to build up
+01:45:31.000 to that there
+01:45:38.920 so
